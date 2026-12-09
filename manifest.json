@@ -1,0 +1,17 @@
+{
+  "name": "名古屋親子購物＆動線指南",
+  "short_name": "名古屋購物",
+  "description": "冬季五天四夜名古屋親子採買清單、動線導航與店員溝通大字卡",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#faf8f5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

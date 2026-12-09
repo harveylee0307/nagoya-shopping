@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'self'; form-action 'none';">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161614" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="名古屋購物">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>名古屋親子購物＆動線指南</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    /* 基礎表面與文字色（自動跟隨系統淺色／深色模式） */
+    --bg: light-dark(#faf8f5, #161614);
+    --surface: light-dark(#ffffff, #21201d);
+    --surface-soft: light-dark(#f5f2ec, #2a2824);
+    --surface-muted: light-dark(#f3f4f6, #2d2b27);
+    --surface-done: light-dark(#f7f6f3, #1c1b18);
+    --ink: light-dark(#181c22, #f1ede6);
+    --ink-soft: light-dark(#4b5563, #b8b2a8);
+    --muted: light-dark(#6b7280, #9a948a);
+    --line: light-dark(#e8e3da, #35322c);
+    --line-strong: light-dark(#dcd6ca, #47433b);
+
+    /* 主題強調色 */
+    --dark-pill: light-dark(#1e2430, #ece8e0);
+    --dark-pill-ink: light-dark(#ffffff, #181c22);
+    --amber-start: light-dark(#ea7b0c, #d97706);
+    --amber-end: light-dark(#d96b06, #b45309);
+    --amber-ink: #ffffff;
+    --price: light-dark(#c2590a, #f59e0b);
+    --teal: light-dark(#0f766e, #34d399);
+    --teal-bg: light-dark(#ecfdf5, #112a24);
+    --teal-line: light-dark(#99f6e4, #1e4d42);
+    --cold: light-dark(#1d4ed8, #93c5fd);
+    --cold-bg: light-dark(#eff6ff, #17253d);
+    --cold-line: light-dark(#bfdbfe, #284166);
+    --kicker-bg: light-dark(#fef3c7, #332711);
+    --kicker-ink: light-dark(#b45309, #fbbf24);
+    --stop-bar: light-dark(#f59e0b, #d97706);
+
+    /* 免稅封袋屬性色 */
+    --seal-bg: light-dark(#fef2f2, #381b1b);
+    --seal-ink: light-dark(#b91c1c, #fca5a5);
+    --open-bg: light-dark(#f0fdf4, #142c1d);
+    --open-ink: light-dark(#15803d, #86efac);
+
+    /* 成員徽章色 */
+    --baby-bg: light-dark(#fff1f2, #381a22);
+    --baby-ink: light-dark(#be123c, #fda4af);
+    --mom-bg: light-dark(#fef3c7, #362611);
+    --mom-ink: light-dark(#b45309, #fcd34d);
+    --dad-bg: light-dark(#e0f2fe, #152b3b);
+    --dad-ink: light-dark(#0369a1, #7dd3fc);
+    --home-bg: light-dark(#ccfbf1, #132e2a);
+    --home-ink: light-dark(#0f766e, #5eead4);
+
+    /* 陰影與觸控目標 */
+    --shadow-sm: light-dark(0 1px 2px rgb(24 28 34 / .04), 0 1px 2px rgb(0 0 0 / .25));
+    --shadow-md: light-dark(0 6px 20px rgb(24 28 34 / .06), 0 8px 24px rgb(0 0 0 / .35));
+    --shadow-fab: light-dark(0 10px 26px rgb(24 28 34 / .24), 0 10px 26px rgb(0 0 0 / .55));
+    --target-size: 36px;
+    accent-color: var(--teal);
+  }
+  @media (pointer: coarse) {
+    :root { --target-size: 44px; }
+  }
+
+  * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  button, input, a { font: inherit; }
+  :where(button, input[type="search"], input[type="number"], .card-actions a) { min-block-size: var(--target-size); }
+  :where(button, input, a, summary):focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  /* Lucide 內嵌 SVG Icon 統一樣式 */
+  .ico {
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ico-sm { inline-size: 14px; block-size: 14px; }
+  .ico-md { inline-size: 16px; block-size: 16px; }
+  .ico-lg { inline-size: 18px; block-size: 18px; }
+
+  .wrap {
+    max-inline-size: 760px;
+    margin-inline: auto;
+  }
+
+  /* ── 頁首（隨捲動滑走，保留手機閱讀空間） ── */
+  .site-hero {
+    padding:
+      max(14px, env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      10px
+      max(16px, env(safe-area-inset-left, 0px));
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    background: var(--kicker-bg);
+    color: var(--kicker-ink);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-block-end: 6px;
+  }
+  .site-hero h1 {
+    font-size: clamp(19px, 4.2vw, 23px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-block-start: 4px;
+  }
+  .meta strong { color: var(--ink); font-weight: 700; }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    flex: none;
+  }
+  .icon-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    min-block-size: 32px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  @media (pointer: coarse) {
+    .icon-pill-btn { min-block-size: 38px; padding: 6px 11px; }
+  }
+  .icon-pill-btn:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  /* 成員各別進度膠囊列 */
+  .member-progress {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-block: 8px 2px;
+    scrollbar-width: none;
+  }
+  .member-progress::-webkit-scrollbar { display: none; }
+  .mp-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: 30px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .15s;
+  }
+  .mp-chip:hover { border-color: var(--line-strong); }
+  .mp-chip b { color: var(--teal); font-weight: 800; }
+  .mp-chip.all-done {
+    background: var(--teal-bg);
+    border-color: var(--teal-line);
+    color: var(--teal);
+  }
+  .m-dot {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .dot-baby { background: var(--baby-ink); }
+  .dot-mom  { background: var(--mom-ink); }
+  .dot-dad  { background: var(--dad-ink); }
+  .dot-home { background: var(--home-ink); }
+
+  /* ── 精簡吸頂條（只保留進度條＋3 分頁） ── */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 93%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block-end: 1px solid var(--line);
+    padding:
+      8px
+      max(16px, env(safe-area-inset-right, 0px))
+      10px
+      max(16px, env(safe-area-inset-left, 0px));
+  }
+  .compact-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-block-end: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .progress-label {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink);
+  }
+  .progress-dot {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .bar {
+    flex: 1;
+    block-size: 7px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    block-size: 100%;
+    inline-size: 0;
+    background: linear-gradient(90deg, var(--teal), color-mix(in srgb, var(--teal) 75%, #22c55e));
+    border-radius: 999px;
+    transition: inline-size .35s cubic-bezier(.22, 1, .36, 1);
+  }
+  .progress-stats {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-count { color: var(--muted); }
+  .progress-count b { color: var(--teal); font-weight: 800; }
+  .progress-pct {
+    background: var(--teal-bg);
+    color: var(--teal);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* 分頁切換列（Segmented Control：3 分頁） */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    padding: 3px;
+    border-radius: 12px;
+  }
+  .tabs button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    background: transparent;
+    padding: 7px 6px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: clamp(11.5px, 3vw, 13px);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .tabs button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .tabs button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 28% 3px;
+    border-block-end: 2.5px solid var(--amber-start);
+    border-radius: 2px;
+  }
+
+  /* ── 主內容區 ── */
+  main {
+    padding:
+      14px
+      max(16px, env(safe-area-inset-right, 0px))
+      calc(104px + env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  /* 夫妻進度同步橫幅 */
+  .sync-banner {
+    background: var(--cold-bg);
+    border: 1px solid var(--cold-line);
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin-block-end: 14px;
+    font-size: 13px;
+  }
+  .sync-banner strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cold);
+    margin-block-end: 4px;
+    font-size: 14px;
+  }
+  .sync-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: 10px;
+  }
+  .sync-btn {
+    border: 1px solid var(--cold-line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: 34px;
+  }
+  .sync-btn.primary {
+    background: var(--cold);
+    color: #ffffff;
+    border-color: var(--cold);
+  }
+
+  /* 快捷功能卡 */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-block-end: 12px;
+  }
+
+  .cta-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    inline-size: 100%;
+    text-align: start;
+    border: 0;
+    border-radius: 16px;
+    padding: 13px 16px;
+    background: linear-gradient(135deg, var(--amber-start), var(--amber-end));
+    color: var(--amber-ink);
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgb(217 107 6 / .25);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .cta-card:hover { filter: brightness(1.04); }
+  .cta-card:active { transform: scale(.99); }
+  .cta-card small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: .9;
+    margin-block-end: 2px;
+  }
+  .cta-card strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .cta-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 11px;
+    background: rgb(255 255 255 / .18);
+  }
+
+  /* 退稅折疊觸發按鈕與全寬展開面板 */
+  .tax-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    inline-size: 100%;
+    text-align: start;
+    padding: 13px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: border-color .2s, background .15s;
+  }
+  .tax-trigger:hover { border-color: var(--line-strong); }
+  .tax-trigger[aria-expanded="true"] { border-color: var(--teal-line); }
+  .tax-summary-text small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-block-end: 2px;
+  }
+  .tax-summary-text strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tax-chevron {
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .tax-trigger[aria-expanded="true"] .tax-chevron { rotate: 180deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tax-chevron { transition: rotate .22s ease; }
+  }
+
+  .tax-panel {
+    margin-block-end: 14px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-line);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .tax-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 8px;
+  }
+  .tax-panel-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    color: var(--teal);
+    margin: 0;
+    font-size: 14px;
+  }
+  .tax-panel p { margin: 0 0 8px; }
+  .tax-panel .tip-solution {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0 8px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+  }
+  .tax-panel ul {
+    margin: 8px 0 0;
+    padding-inline-start: 18px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+  }
+  .tax-panel li + li { margin-block-start: 4px; }
+
+  /* 搜尋列 + 僅看未買切換 */
+  .toolbar {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin-block-end: 14px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .search-icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 13px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  input[type="search"] {
+    inline-size: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    font-size: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input[type="search"]::placeholder { color: var(--muted); font-size: 14px; }
+  input[type="search"]:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent);
+  }
+
+  .filter-toggle {
+    flex: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .filter-toggle[aria-pressed="true"] {
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    border-color: var(--dark-pill);
+  }
+
+  /* 成員／店家膠囊篩選列 */
+  .pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-block: 2px 10px;
+    margin-block-end: 6px;
+    scrollbar-width: none;
+  }
+  .pills::-webkit-scrollbar { display: none; }
+  .pills button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .pills button[aria-pressed="true"] {
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    border-color: var(--dark-pill);
+  }
+
+  /* ── 階段大卡（依採買動線） ── */
+  .day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    margin-block-end: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-block-end: 8px;
+  }
+  .day-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--dark-pill-ink);
+    background: var(--dark-pill);
+    padding: 3px 11px;
+    border-radius: 999px;
+    letter-spacing: .01em;
+  }
+  .day-count {
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .day-count.all-done {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border-color: var(--teal-line);
+  }
+  .day h2 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.015em;
+    margin: 0 0 3px;
+    text-wrap: balance;
+  }
+  .day .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    background: var(--cold-bg);
+    color: var(--cold);
+    border: 1px solid var(--cold-line);
+    border-radius: 12px;
+    padding: 10px 13px;
+    margin-block-end: 12px;
+    font-weight: 500;
+  }
+  .alert .ico { margin-block-start: 2px; }
+
+  /* 櫃位與逛街順序時間軸內卡 */
+  .stops-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-block-end: 14px;
+  }
+  .stops-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 10px;
+  }
+  .stops-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin: 0;
+  }
+  .stops-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .route-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    min-block-size: 28px;
+    white-space: nowrap;
+  }
+  .route-map-btn:hover { border-color: var(--line-strong); }
+  .route-map-btn[aria-expanded="true"] {
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    border-color: var(--dark-pill);
+  }
+  .map-panel {
+    margin-block-end: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .map-canvas {
+    inline-size: 100%;
+    block-size: 260px;
+    z-index: 1;
+  }
+  @media (prefers-color-scheme: dark) {
+    .map-canvas .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(75%);
+    }
+  }
+  .map-fallback {
+    padding: 18px 14px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  /* Leaflet 客製編號標記 */
+  .stop-pin {
+    display: grid;
+    place-items: center;
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: 50%;
+    background: #ea7b0c;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / .35);
+  }
+  .leaflet-popup-content {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    margin: 10px 12px;
+    line-height: 1.45;
+  }
+  .popup-title { font-weight: 800; font-size: 13px; color: #181c22; margin-block-end: 2px; }
+  .popup-desc  { font-size: 12px; color: #4b5563; margin-block-end: 6px; }
+  .popup-nav   { font-size: 12px; font-weight: 700; color: #0f766e; text-decoration: none; }
+  .stops li.focusable-stop { cursor: pointer; }
+  .stops li.focusable-stop:hover b { color: var(--teal); }
+  .stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .stops li {
+    position: relative;
+    padding-inline-start: 13px;
+    border-inline-start: 2.5px solid var(--stop-bar);
+  }
+  .stop-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+  .stops b {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .stop-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .walk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--kicker-ink);
+    background: var(--kicker-bg);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 2px 9px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    min-block-size: 26px;
+  }
+  .map-link:hover { border-color: var(--teal); }
+  .stops .stop-desc {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-block-start: 2px;
+  }
+
+  /* ── 店家／品牌收合分組 ── */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block: 4px 10px;
+  }
+  .section-bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .expand-all-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: 30px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  @media (pointer: coarse) {
+    .expand-all-btn { min-block-size: 38px; padding: 6px 14px; }
+  }
+  .expand-all-btn:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .store-groups { display: grid; gap: 10px; }
+  .store-group {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .18s;
+  }
+  .day .store-group { background: var(--surface-soft); }
+  .store-group[open] { border-color: var(--line-strong); }
+  .store-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    border-radius: 16px;
+    min-block-size: var(--target-size);
+  }
+  .store-summary::-webkit-details-marker { display: none; }
+  .store-chevron {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    rotate: -90deg;
+  }
+  .store-group[open] > .store-summary .store-chevron { rotate: 0deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .store-chevron { transition: rotate .2s ease; }
+  }
+  .store-info { flex: 1; min-inline-size: 0; }
+  .store-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .store-loc {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-block-start: 1px;
+  }
+  .store-count {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .store-count.all-done {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border-color: var(--teal-line);
+  }
+
+  .store-group::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .store-group:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .store-group::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: .25s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .store-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px 10px;
+  }
+  .store-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    min-block-size: 32px;
+  }
+  .store-action-btn.ask-store {
+    background: var(--kicker-bg);
+    color: var(--kicker-ink);
+    border-color: transparent;
+  }
+  .store-items {
+    display: grid;
+    gap: 9px;
+    padding: 0 12px 12px;
+  }
+
+  /* ── 商品卡片 ── */
+  .items-list { display: grid; gap: 10px; }
+  .item {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+    transition: background .18s, border-color .18s, opacity .18s;
+  }
+  .item.priority-cold { border-inline-start: 4px solid var(--cold); }
+  .item.priority-hot  { border-inline-start: 4px solid var(--amber-start); }
+  .item:hover { border-color: var(--line-strong); }
+  .item.done { background: var(--surface-done); opacity: .66; }
+  .item.done .name { text-decoration: line-through; color: var(--muted); }
+
+  .item-label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+
+  .item-check {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    margin: 1px 0 0;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .item-check::after {
+    content: "";
+    inline-size: 6px;
+    block-size: 10px;
+    border: solid transparent;
+    border-width: 0 2.4px 2.4px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  .item-check:checked { background: var(--teal); border-color: var(--teal); }
+  .item-check:checked::after { border-color: #ffffff; }
+
+  .item-body { flex: 1; min-inline-size: 0; }
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-block-end: 5px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+  .b-baby { background: var(--baby-bg); color: var(--baby-ink); }
+  .b-mom  { background: var(--mom-bg);  color: var(--mom-ink); }
+  .b-dad  { background: var(--dad-bg);  color: var(--dad-ink); }
+  .b-home { background: var(--home-bg); color: var(--home-ink); }
+  .b-cold { background: var(--cold-bg); color: var(--cold); }
+  .b-hot  { background: var(--kicker-bg); color: var(--kicker-ink); }
+  .b-seal { background: var(--seal-bg); color: var(--seal-ink); }
+  .b-open { background: var(--open-bg); color: var(--open-ink); }
+
+  .price {
+    margin-inline-start: auto;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--price);
+    font-variant-numeric: tabular-nums;
+  }
+  .name {
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .jp-pill {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-block: 6px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    background: var(--surface-muted);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .jp-tag {
+    flex: none;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--muted);
+    border: 1px solid var(--line-strong);
+    padding: 0 5px;
+    border-radius: 4px;
+  }
+  .note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .item-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-start: 8px;
+    padding-inline-start: 36px;
+  }
+  .where {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .ask-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: 30px;
+    transition: background .15s, border-color .15s;
+  }
+  @media (pointer: coarse) {
+    .ask-btn { min-block-size: 40px; padding: 6px 14px; }
+  }
+  .ask-btn:hover {
+    background: var(--surface-muted);
+    border-color: var(--line-strong);
+  }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin: 18px 2px 8px;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 12px;
+    font-size: 14px;
+  }
+
+  /* ── 右下角浮動快捷按鈕 ── */
+  .fab {
+    position: fixed;
+    inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+    inset-block-end: max(18px, env(safe-area-inset-bottom, 0px));
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 16px;
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-fab);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .fab:hover { filter: brightness(1.08); }
+  .fab:active { transform: scale(.97); }
+
+  /* ── 底部復原（Undo）與通知 Toast ── */
+  .toast {
+    position: fixed;
+    inset-inline: 16px;
+    inset-block-end: calc(74px + env(safe-area-inset-bottom, 0px));
+    max-inline-size: 460px;
+    margin-inline: auto;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow-fab);
+  }
+  .toast-undo {
+    flex: none;
+    border: 0;
+    border-radius: 8px;
+    padding: 5px 12px;
+    background: var(--amber-start);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    min-block-size: 32px;
+  }
+
+  /* ── Dialog 共用樣式（含頂層進退場動畫） ── */
+  dialog {
+    border: 0;
+    border-radius: 22px;
+    padding: 0;
+    inline-size: min(92vw, 480px);
+    max-block-size: 88dvh;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgb(0 0 0 / .32);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: .24s;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+    transition-behavior: allow-discrete;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog { transform: translateY(10px) scale(.96); }
+  }
+  dialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+    @starting-style { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(0) scale(1);
+      @starting-style { transform: translateY(10px) scale(.96); }
+    }
+  }
+  dialog:modal { overscroll-behavior: contain; }
+  dialog::backdrop {
+    background: rgb(15 23 42 / 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: .24s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+    overscroll-behavior: contain;
+  }
+  dialog[open]:where(:not([data-closing]))::backdrop {
+    background: rgb(15 23 42 / .55);
+    backdrop-filter: blur(4px);
+    @starting-style {
+      background: rgb(15 23 42 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog, dialog::backdrop { transition-duration: .1s; }
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    background: linear-gradient(135deg, var(--amber-start), var(--amber-end));
+    color: var(--amber-ink);
+  }
+  .dialog-head.calc-head {
+    background: linear-gradient(135deg, var(--teal), color-mix(in srgb, var(--teal) 75%, #0d9488));
+  }
+  .dialog-head small {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: .9;
+  }
+  .dialog-head h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .dialog-x {
+    flex: none;
+    inline-size: 34px;
+    block-size: 34px;
+    min-block-size: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: rgb(255 255 255 / .2);
+    color: #ffffff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .dialog-x:hover { background: rgb(255 255 255 / .3); }
+
+  .dialog-body {
+    padding: 16px 18px 18px;
+    overflow-y: auto;
+    max-block-size: calc(88dvh - 72px);
+    overscroll-behavior: contain;
+  }
+
+  .phrase-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block-end: 10px;
+  }
+  .phrase-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: 30px;
+  }
+  .phrase-tabs button[aria-pressed="true"] {
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    border-color: var(--dark-pill);
+  }
+  .phrase-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: center;
+    margin-block-end: 14px;
+  }
+  .phrase-box strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .phrase-box small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-block-start: 2px;
+  }
+
+  .staff-item {
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 2px solid var(--amber-start);
+    background: var(--surface);
+    margin-block-end: 12px;
+  }
+  .staff-item.alt { border-color: var(--teal); }
+  .staff-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-block-end: 8px;
+  }
+  .staff-chip {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--amber-start);
+    color: #ffffff;
+  }
+  .staff-item.alt .staff-chip { background: var(--teal); }
+  .staff-jan {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .staff-jp {
+    font-size: clamp(20px, 5.5vw, 24px);
+    font-weight: 900;
+    line-height: 1.38;
+    color: var(--ink);
+    margin: 4px 0 10px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .staff-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .staff-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    min-block-size: 32px;
+  }
+  .mini-btn:hover { background: var(--surface-muted); }
+
+  .dialog-close-main {
+    inline-size: 100%;
+    border: 0;
+    border-radius: 13px;
+    padding: 12px;
+    background: var(--dark-pill);
+    color: var(--dark-pill-ink);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-block-start: 4px;
+  }
+  .status {
+    min-block-size: 1.4em;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal);
+    text-align: center;
+    margin: 8px 0 0;
+  }
+
+  /* ── 匯率＋退稅試算工具樣式 ── */
+  .calc-row {
+    display: flex;
+    gap: 8px;
+    margin-block-end: 10px;
+  }
+  .calc-input {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-add-btn {
+    flex: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 0 14px;
+    background: var(--teal);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .calc-rate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-block-end: 12px;
+  }
+  .calc-rate-input {
+    inline-size: 84px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    min-block-size: 32px;
+  }
+  .calc-result {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-block-end: 12px;
+  }
+  .calc-totals {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 8px;
+  }
+  .calc-jpy { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .calc-twd { font-size: 16px; font-weight: 800; color: var(--price); font-variant-numeric: tabular-nums; }
+  .calc-tax-msg {
+    font-size: 13px;
+    font-weight: 700;
+    margin-block-start: 8px;
+    color: var(--ink-soft);
+  }
+  .calc-tax-msg.ok { color: var(--teal); }
+  .calc-basket {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block-end: 12px;
+  }
+  .basket-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    min-block-size: 28px;
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- 內嵌 Lucide 線條圖示 Sprite（零外部請求，離線 100% 穩定） -->
+<svg hidden aria-hidden="true">
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+</svg>
+
+<header class="site-hero">
+  <div class="wrap">
+    <div class="header-top">
+      <div>
+        <div class="kicker">
+          <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>
+          NAGOYA • 冬季五天四夜親子攻略
+        </div>
+        <h1>名古屋親子購物＆動線指南</h1>
+      </div>
+      <div class="hero-actions">
+        <button class="icon-pill-btn" id="shareBtn" type="button">
+          <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>分享進度
+        </button>
+        <button class="icon-pill-btn" id="openCalcBtn" type="button">
+          <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>匯率
+        </button>
+        <button class="icon-pill-btn" id="resetBtn" type="button">
+          <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>重置
+        </button>
+      </div>
+    </div>
+    <div class="meta">
+      <span><strong>名站 × 長島 Outlet × 榮商圈 × 機場</strong></span>
+      <span>｜</span>
+      <span>寶寶・媽媽・爸爸・伴手禮</span>
+    </div>
+    <div class="member-progress" id="memberProgress" aria-label="各成員採買進度"></div>
+  </div>
+</header>
+
+<nav class="sticky-bar" aria-label="進度與檢視切換">
+  <div class="wrap">
+    <div class="compact-progress">
+      <span class="progress-label"><span class="progress-dot" aria-hidden="true"></span>進度</span>
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="progress-stats">
+        <span class="progress-count" id="progressText"><b>0</b> / 39</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="檢視方式">
+      <button type="button" role="tab" id="tabRoute" aria-selected="true" data-view="route">
+        <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>依採買動線
+      </button>
+      <button type="button" role="tab" id="tabStore" aria-selected="false" tabindex="-1" data-view="store">
+        <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-store"/></svg>依店家／品牌
+      </button>
+      <button type="button" role="tab" id="tabMember" aria-selected="false" tabindex="-1" data-view="member">
+        <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>依家庭成員
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="sync-banner" id="syncBanner" hidden>
+    <strong id="syncTitle"></strong>
+    <span id="syncDesc"></span>
+    <div class="sync-banner-actions">
+      <button type="button" class="sync-btn primary" id="syncMergeBtn">合併進我的清單</button>
+      <button type="button" class="sync-btn" id="syncReplaceBtn">改用對方清單</button>
+      <button type="button" class="sync-btn" id="syncIgnoreBtn">忽略</button>
+    </div>
+  </div>
+
+  <div class="quick-grid">
+    <button type="button" class="cta-card" id="openNasalCard">
+      <span>
+        <small>Bic Camera / 阿卡將必備</small>
+        <strong><svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-msg"/></svg>店員溝通大字卡</strong>
+      </span>
+      <span class="cta-icon" aria-hidden="true">
+        <svg class="ico ico-lg" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+      </span>
+    </button>
+
+    <button type="button" class="tax-trigger" id="taxToggle" aria-expanded="false">
+      <span class="tax-summary-text">
+        <small>退稅打包必看</small>
+        <strong><svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg>退稅分開結帳提醒</strong>
+      </span>
+      <span class="tax-chevron" aria-hidden="true">
+        <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <div class="tax-panel" id="taxPanel" hidden="until-found">
+    <div class="tax-panel-head">
+      <p class="tax-panel-title">
+        <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+        日本退稅與打包關鍵提醒
+      </p>
+      <button type="button" class="mini-btn" id="taxOpenCalcBtn">
+        <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>開啟免稅試算
+      </button>
+    </div>
+    <p>同一店家同日購物未稅滿 ¥5,000（含稅 ¥5,500）可退稅，結帳時出示護照。若將<strong>「一般品」</strong>（衣物、吸鼻器配件、雜貨）與<strong>「消耗品」</strong>（藥妝、面膜、食品）合併同一筆退稅結帳，店員會將<strong>全部商品密封進免稅袋</strong>，出境前不可拆封。</p>
+    <div class="tip-solution">
+      <strong>建議解法：</strong>看商品卡上的 <strong>一般品／消耗品</strong> 標籤分開拿籃子結帳；大字卡內也備好「請分開結帳」日文句子可直接秀給店員。
+    </div>
+    <ul>
+      <li>冬裝體積大，建議先在大創／3COINS 買壓縮袋，回程打包更輕鬆。</li>
+      <li>店家樓層、庫存與價格可能異動，出發前請以各店官網為準。</li>
+    </ul>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+      </span>
+      <input type="search" id="search" aria-label="搜尋商品" placeholder="搜尋商品、日文關鍵字或地點 (如: 吸鼻器、LOFT)..." autocomplete="off">
+    </div>
+    <button type="button" class="filter-toggle" id="unboughtBtn" aria-pressed="false">僅看未買</button>
+  </div>
+
+  <section id="routeView" role="tabpanel" aria-labelledby="tabRoute"></section>
+
+  <section id="storeView" role="tabpanel" aria-labelledby="tabStore" hidden>
+    <div class="pills" id="storePills" role="group" aria-label="依店家篩選"></div>
+    <div class="section-bar">
+      <span class="section-bar-label" id="storeSummaryLabel">依店家／品牌彙整</span>
+      <button type="button" class="expand-all-btn" id="storeExpandAll" aria-expanded="false">全部展開</button>
+    </div>
+    <div class="store-groups" id="storeList"></div>
+  </section>
+
+  <section id="memberView" role="tabpanel" aria-labelledby="tabMember" hidden>
+    <div class="pills" id="memberPills" role="group" aria-label="依成員篩選"></div>
+    <div id="memberList"></div>
+  </section>
+</main>
+
+<button type="button" class="fab" id="fabNasalCard">
+  <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-msg"/></svg>吸鼻器日文卡
+</button>
+
+<div class="toast" id="toast" role="status" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" class="toast-undo" id="toastUndo" hidden>復原</button>
+</div>
+
+<!-- 店員溝通大字卡 Dialog -->
+<dialog id="staffCard" closedby="any" aria-labelledby="dialogTitle">
+  <div class="dialog-head">
+    <div>
+      <small>請直接將此畫面出示給店員</small>
+      <h3 id="dialogTitle">店員溝通小卡</h3>
+    </div>
+    <button type="button" class="dialog-x" id="cardCloseX" aria-label="關閉">
+      <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="phrase-tabs" id="phraseTabs" role="group" aria-label="常用情境日文"></div>
+    <div class="phrase-box">
+      <strong lang="ja" id="dialogPhraseJp"></strong>
+      <small id="dialogPhraseZh"></small>
+    </div>
+    <div id="dialogCards"></div>
+    <p class="status" id="copyStatus" role="status"></p>
+    <button type="button" class="dialog-close-main" id="cardClose">關閉小卡</button>
+  </div>
+</dialog>
+
+<!-- 匯率＋退稅試算 Dialog -->
+<dialog id="calcDialog" closedby="any" aria-labelledby="calcTitle">
+  <div class="dialog-head calc-head">
+    <div>
+      <small>結帳快速估算・免切換計算機</small>
+      <h3 id="calcTitle">
+        <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>日圓匯率＆免稅門檻試算
+      </h3>
+    </div>
+    <button type="button" class="dialog-x" id="calcCloseX" aria-label="關閉">
+      <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="calc-row">
+      <input type="number" class="calc-input" id="calcInput" inputmode="decimal" placeholder="輸入日圓金額 (例: 1990)" aria-label="輸入日圓金額">
+      <button type="button" class="calc-add-btn" id="calcAddBtn">＋累計</button>
+    </div>
+    <div class="calc-rate-row">
+      <label for="calcRate">參考匯率（1 日圓 ≈ 台幣）</label>
+      <input type="number" class="calc-rate-input" id="calcRate" step="0.001" value="0.215">
+    </div>
+    <div class="calc-basket" id="calcBasket"></div>
+    <div class="calc-result">
+      <div class="calc-totals">
+        <span class="calc-jpy" id="calcTotalJpy">¥0</span>
+        <span class="calc-twd" id="calcTotalTwd">≈ NT$ 0</span>
+      </div>
+      <div class="bar"><i id="calcBarFill"></i></div>
+      <div class="calc-tax-msg" id="calcTaxMsg">免稅門檻：未稅 ¥5,000（含稅約 ¥5,500）</div>
+    </div>
+    <div class="card-actions" style="justify-content: space-between; margin-block-end: 10px;">
+      <button type="button" class="mini-btn" id="calcClearBtn">
+        <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>清空試算
+      </button>
+      <span class="staff-hint">點已加入的金額膠囊可單筆移除</span>
+    </div>
+    <button type="button" class="dialog-close-main" id="calcClose">關閉試算</button>
+  </div>
+</dialog>
+
+<script>
+const MEMBERS = {
+  baby: { label: '寶寶', full: '寶寶專區（學步期）' },
+  mom:  { label: '媽媽', full: '媽媽／女裝保養' },
+  dad:  { label: '爸爸', full: '爸爸／男裝機能' },
+  home: { label: '共用', full: '居家＆伴手禮' }
+};
+
+const PHRASES = [
+  { id: 'where', icon: 'pin',     label: '在哪裡？',   jp: 'すみません、こちらはどこにありますか？', zh: '（不好意思，請問這個在哪裡？）' },
+  { id: 'stock', icon: 'package', label: '有庫存嗎？', jp: 'すみません、こちらの在庫はありますか？', zh: '（不好意思，請問這個有庫存嗎？）' },
+  { id: 'tax',   icon: 'receipt', label: '可退稅嗎？', jp: '免税（タックスフリー）はできますか？', zh: '（請問可以辦理退稅嗎？）' },
+  { id: 'split', icon: 'bag',     label: '分開結帳',   jp: '消耗品と一般品を別々に会計してもらえますか？', zh: '（請問可以幫我把消耗品和一般物品分開結帳嗎？）' }
+];
+
+const STORES = {
+  uniqlo:      { name: 'UNIQLO', short: 'UNIQLO', loc: 'JR Gate Tower 11F ／ SKYLE 5F', map: 'ユニクロ JRゲートタワー店 名古屋' },
+  gu:          { name: 'GU', short: 'GU', loc: 'JR Gate Tower 11F ／ SKYLE 6F', map: 'GU JRゲートタワー店 名古屋' },
+  bic_akachan: { name: 'Bic Camera／阿卡將本舖（母嬰）', short: 'Bic / 阿卡將', loc: '名站西店 ／ LaLaport 名古屋港 AQULS', map: 'ビックカメラ 名古屋駅西店' },
+  drugstore:   { name: '藥妝店（松本清／大國／SUGI）', short: '藥妝店', loc: '名站 Unimall ／ 榮中日大樓・SKYLE', map: 'マツモトキヨシ 中日ビル店 名古屋' },
+  outlet:      { name: '三井 Outlet Park 長島', short: '長島 Outlet', loc: 'ASICS ／ 月星 ／ 童裝 ／ 日系女裝', map: '三井アウトレットパーク ジャズドリーム長島' },
+  montbell:    { name: 'mont-bell', short: 'mont-bell', loc: '中日大樓 2F ／ 長島 Outlet', map: 'モンベル 名古屋栄店 中日ビル' },
+  '3coins':    { name: '3COINS+plus', short: '3COINS', loc: 'MELSA 榮本店 4F', map: '3COINS+plus メルサ栄本店' },
+  daiso:       { name: '大創 DAISO／Standard Products', short: '大創 / SP', loc: 'SKYLE 7F ／ 各分店', map: 'ダイソー 名古屋栄スカイル店' },
+  muji:        { name: '無印良品 MUJI', short: '無印良品', loc: 'Maruei Galleria 旗艦店 ／ 名站地下街', map: '無印良品 マルエイガレリア 名古屋' },
+  loft_hands:  { name: '榮 LOFT／HANDS', short: 'LOFT / HANDS', loc: 'SAKAE NOVA ／ JR 名古屋高島屋', map: '栄ロフト SAKAE NOVA' },
+  souvenir:    { name: '名古屋站／機場伴手禮店', short: '名站 / 機場伴手禮', loc: 'JR 名古屋站 ／ 中部國際機場 4F', map: '中部国際空港 えびせんべいの里' }
+};
+
+const STORE_ORDER = Object.keys(STORES);
+
+const ITEMS = [
+  // 寶寶
+  { id: 'b1', m: 'baby', day: 'd1', store: 'bic_akachan', tax: 'general', hot: true, name: 'Pigeon 貝親電動吸鼻器 集水杯', jp: 'ピジョン 電動鼻吸い器 鼻水キャッチャー', jan: '4902508103602', hint: '常見位置：ベビー用品 / 鼻吸い器コーナー', note: '台灣常缺貨、單價高，優先度最高', where: 'Bic Camera／阿卡將本舖／藥妝店' },
+  { id: 'b2', m: 'baby', day: 'd1', store: 'bic_akachan', tax: 'general', hot: true, name: 'BabySmile 長矽膠吸嘴（ボンジュール プラス）', jp: 'ベビースマイル ボンジュールプラス シリコンノズル', jan: '4580211771365', hint: '備註：藍色包裝 / 細長型矽膠頭', note: '電動吸鼻器、知母時都適用，建議一次買 3～5 個', where: 'Bic Camera／阿卡將本舖' },
+  { id: 'b3', m: 'baby', day: 'd1', store: 'uniqlo', tax: 'general', cold: true, name: 'UNIQLO Baby 刷毛內搭長褲', jp: 'ユニクロ ベビー レギンス（10分丈）', note: '耐穿好洗，台灣媽媽每年必買', where: 'UNIQLO' },
+  { id: 'b4', m: 'baby', day: 'd1', store: 'uniqlo', tax: 'general', cold: true, name: 'UNIQLO PUFFTECH 可機洗童裝外套', jp: 'ユニクロ パフテック ジャケット（ベビー・キッズ）', note: '比羽絨好照顧，沾到副食品直接丟洗衣機', where: 'UNIQLO' },
+  { id: 'b14', m: 'baby', day: 'd1', store: 'drugstore', tax: 'consumable', cold: true, name: 'Alobaby 寶寶有機保濕乳液（或貝親冬季保濕霜）', jp: 'アロベビー ミルクローション ／ ピジョン ベビーミルクローション', note: '高山乾冷與室內暖氣必備，預防寶寶臉頰乾紅脫皮', where: '藥妝店／阿卡將本舖' },
+  { id: 'b5', m: 'baby', day: 'd2', store: 'outlet', tax: 'general', name: 'ASICS SUKU2 學步鞋', jp: 'アシックス スクスク ファーストシューズ', note: '學步期必備，日本定價約台灣 6 折，建議現場試穿', where: '長島 Outlet ASICS／百貨專櫃', price: '約 ¥4,000～' },
+  { id: 'b11', m: 'baby', day: 'd2', store: 'outlet', tax: 'general', cold: true, name: 'Moonstar 月星 Carrot 學步鞋／防潑水雪靴', jp: 'ムーンスター キャロット ベビーシューズ ／ スノーブーツ', note: '與 ASICS 並列學步鞋首選，適合肉腳寶寶與冬季防滑保暖', where: '長島 Outlet／百貨專櫃／阿卡將本舖' },
+  { id: 'b12', m: 'baby', day: 'd2', store: 'outlet', tax: 'general', name: 'petit main／apres les cours 日系童裝', jp: 'プティマイン ／ アプレレクール ベビー服', note: 'IG／Threads 媽媽圈必掃平價質感童裝，建議買大一號 90–100cm', where: '長島 Outlet／名站百貨／LaLaport' },
+  { id: 'b6', m: 'baby', day: 'd4', store: 'bic_akachan', tax: 'general', name: '止滑厚襪＆防踢被', jp: 'ベビー 厚手靴下 すべり止め ／ スリーパー', note: '冬季防寒小物', where: '阿卡將本舖／西松屋' },
+  { id: 'b13', m: 'baby', day: 'd4', store: 'bic_akachan', tax: 'general', name: 'EDISON 學習湯叉／Richell 吸管水杯＆食物剪', jp: 'エジソンママ スプーンフォーク ／ リッチェル ストローマグ', note: '1 歲自主進食與喝水神器，日本買配件齊全價差大', where: '阿卡將本舖' },
+  { id: 'b7', m: 'baby', day: 'd4', store: 'drugstore', tax: 'consumable', name: '和光堂／Pigeon 副食品調理包＆米餅', jp: '和光堂 ベビーフード ／ 赤ちゃんせんべい', note: '旅途中救急，也可帶回囤貨', where: '藥妝店／阿卡將本舖' },
+  { id: 'b8', m: 'baby', day: 'd4', store: 'drugstore', tax: 'consumable', name: 'Pigeon 學習牙刷組＆防蛀凝膠', jp: 'ピジョン 乳歯ブラシ ／ ジェル状歯みがき', note: '寶寶口腔清潔消耗品', where: '藥妝店／阿卡將本舖' },
+  { id: 'b9', m: 'baby', day: 'd4', store: 'drugstore', tax: 'consumable', name: 'MUHI 無比寶貝止癢液（無薄荷）', jp: 'ムヒベビー（液体・ノンステロイド）', note: '認明嬰兒專用無薄荷款，台日價差約 5 折', where: '藥妝店' },
+
+  // 媽媽
+  { id: 'm1', m: 'mom', day: 'd1', store: 'uniqlo', tax: 'general', cold: true, name: 'UNIQLO 喀什米爾混紡 HEATTECH 高領', jp: 'ユニクロ ヒートテック カシミヤブレンド タートルネック', note: '輕薄不顯胖、適合拍照', where: 'UNIQLO' },
+  { id: 'm8', m: 'mom', day: 'd1', store: 'drugstore', tax: 'consumable', cold: true, name: 'IHADA 藥用夜間修護凍膜／乳霜', jp: 'イハダ 薬用ナイトパック ／ 薬用バーム', note: '資生堂旗下敏弱肌神物，冬季乾冷脫皮急救最有感', where: '藥妝店' },
+  { id: 'm2', m: 'mom', day: 'd4', store: 'gu', tax: 'general', name: 'GU 打褶寬褲／COZY MELTON 麥爾登大衣', jp: 'GU タックワイドパンツ ／ メルトンコート', note: '版型佳，價格約台灣 6 折', where: 'GU', price: '寬褲 ¥2,990' },
+  { id: 'm3', m: 'mom', day: 'd2', store: 'outlet', tax: 'general', name: '日系品牌女裝（BEAMS／UNITED ARROWS／SNIDEL／gelato pique）', jp: 'ビームス ／ ユナイテッドアローズ ／ スナイデル ／ ジェラートピケ', note: 'Outlet 折扣漂亮，有哺乳室與嬰兒車租借', where: '三井 Outlet Park 長島' },
+  { id: 'm4', m: 'mom', day: 'd4', store: 'drugstore', tax: 'consumable', name: 'QUALITY 1st DERMA LASER 維他命C面膜', jp: 'クオリティファースト ダーマレーザー スーパーVC100 マスク', note: '保濕縮毛孔，藥妝店常駐熱銷', where: '藥妝店', price: '約 ¥770' },
+  { id: 'm9', m: 'mom', day: 'd4', store: 'drugstore', tax: 'consumable', name: 'LuLuLun Hydra EX 紫盒外泌體面膜', jp: 'ルルルン ハイドラ EX マスク（紫）', note: 'Threads 話題補水修護面膜，冬天敷完透亮有感', where: '藥妝店' },
+  { id: 'm5', m: 'mom', day: 'd4', store: 'drugstore', tax: 'consumable', name: '資生堂 MOILIP 藥用護唇膏', jp: '資生堂 薬用 モイリップ', note: '冬季乾裂、口角炎救星，約台灣半價', where: '藥妝店（松本清／大國／SUGI）' },
+  { id: 'm6', m: 'mom', day: 'd4', store: 'drugstore', tax: 'consumable', name: '&be 妝前乳／遮瑕盤、Canmake／CEZANNE 新品', jp: 'アンドビー ／ キャンメイク ／ セザンヌ', note: '日系彩妝新品，台灣上市較晚', where: '藥妝店／LOFT' },
+  { id: 'm7', m: 'mom', day: 'd4', store: '3coins', tax: 'general', name: '3COINS 尿布＋濕紙巾一體收納包／推車掛包／餵藥套組', jp: 'スリーコインズ おむつポーチ ／ ベビーカーバッグ ／ 投薬セット', note: '帶寶寶出門少翻好幾次媽媽包', where: '3COINS+plus（MELSA 榮本店）' },
+
+  // 爸爸
+  { id: 'd1', m: 'dad', day: 'd1', store: 'uniqlo', tax: 'general', cold: true, name: 'UNIQLO 防風無縫羽絨外套', jp: 'ユニクロ シームレスダウン ジャケット', note: '冬季特價＋退稅，價差約 6～7 折', where: 'UNIQLO' },
+  { id: 'd2', m: 'dad', day: 'd4', store: 'montbell', tax: 'general', cold: true, name: 'mont-bell 輕量羽絨／ZEO-LINE 底層衣／美麗諾羊毛襪', jp: 'モンベル プラズマ1000 ダウン ／ ジオライン ／ メリノウール ソックス', note: '高山纜車山頂約 -10℃，回台灣騎車也實穿，約台灣 6～7 折', where: 'mont-bell 中日大樓 2F／長島 Outlet' },
+  { id: 'd3', m: 'dad', day: 'd4', store: 'montbell', tax: 'general', name: 'mont-bell 抗 UV 折疊傘／U.L. MONO 隨身小包', jp: 'モンベル トラベル アンブレラ ／ U.L.MONO ポーチ', note: '超輕量，社群熱推', where: 'mont-bell 中日大樓 2F' },
+  { id: 'd4', m: 'dad', day: 'd4', store: 'gu', tax: 'general', name: 'GU Baggy 牛仔寬褲／男裝打褶寬褲', jp: 'GU バギージーンズ ／ タックワイドパンツ', note: '版型好、價格親民', where: 'GU／UNIQLO' },
+  { id: 'd6', m: 'dad', day: 'd4', store: 'drugstore', tax: 'consumable', name: '合利他命 EX PLUS／龍角散顆粒／太田胃散', jp: 'アリナミンEXプラス ／ 龍角散 ／ 太田胃散', note: '屬第 3 類醫藥品，買來自用／家中常備即可，勿當伴手禮亂送', where: '藥妝店' },
+
+  // 共用＆伴手禮
+  { id: 'h1', m: 'home', day: 'd1', store: 'daiso', tax: 'general', name: '大創 手捲式旅行壓縮袋', jp: 'ダイソー 手巻き 圧縮袋', note: '免抽氣機，冬裝回程打包必備', where: '大創 DAISO', price: '¥110' },
+  { id: 'h9', m: 'home', day: 'd1', store: 'drugstore', tax: 'consumable', cold: true, name: '小林製藥 喉嚨殺菌噴霧／Pelack T 錠', jp: '小林製薬 のどぬ〜るスプレー ／ ペラックT錠', note: '冬季溫差大防大人先中標，Threads 稱「喉嚨痛緊急煞車」', where: '藥妝店' },
+  { id: 'h10', m: 'home', day: 'd1', store: 'drugstore', tax: 'consumable', cold: true, name: '溫熱暖足貼／休足時間（穴位版）', jp: '足用カイロ ／ 休足時間 ツボ刺激ジェルシート', note: 'D3 高山纜車腳底抗寒＋D4 逛街暴走完晚上救腿', where: '藥妝店' },
+  { id: 'h2', m: 'home', day: 'd4', store: '3coins', tax: 'general', name: '3COINS 自動真空衣物壓縮機＋專用袋', jp: 'スリーコインズ 電動 衣類圧縮機 ／ 圧縮袋', note: '一家三口冬裝體積大時最有感', where: '3COINS+plus', price: '¥1,100＋¥330' },
+  { id: 'h3', m: 'home', day: 'd4', store: '3coins', tax: 'general', name: '3COINS 3WAY 可擴充行李箱拉桿包', jp: 'スリーコインズ キャリーオンバッグ 3WAY', note: '防潑水，最後一天掛在行李箱裝戰利品', where: '3COINS+plus', price: '¥1,650' },
+  { id: 'h4', m: 'home', day: 'd4', store: 'daiso', tax: 'general', name: '大創 摺疊衣架／壓縮毛巾／瀝水垃圾袋', jp: 'ダイソー 折りたたみハンガー ／ 圧縮タオル ／ 自立式水切りネット', note: '飯店洗紗布巾、寶寶擦手都好用', where: '大創 DAISO', price: '各 ¥110' },
+  { id: 'h5', m: 'home', day: 'd4', store: 'daiso', tax: 'general', name: 'Standard Products 今治毛巾／白茶擴香／收納盒', jp: 'スタンダードプロダクツ 今治タオル ／ ルームフレグランス', note: '大創旗下平價無印風', where: 'SKYLE 7F' },
+  { id: 'h6', m: 'home', day: 'd4', store: 'muji', tax: 'general', name: '無印良品 水壺乾燥棒／分裝夾鏈袋／限定調理包', jp: '無印良品 ボトル乾燥スティック ／ ジッパーバッグ ／ レトルト', note: '日本限定口味零食、調理包', where: '無印良品 Maruei Galleria 旗艦店' },
+  { id: 'h7', m: 'home', day: 'd4', store: 'loft_hands', tax: 'general', name: 'MARNA 水垢清潔布', jp: 'マーナ 水垢とりダスター', note: '免清潔劑沾水即可擦掉水龍頭與鏡面水垢，主婦回購神物', where: '榮 LOFT／HANDS（JR 高島屋）' },
+  { id: 'h11', m: 'home', day: 'd5', store: 'souvenir', tax: 'consumable', name: '蝦仙貝之里 綜合蝦餅', jp: 'えびせんべいの里 えびせんいろいろ', note: '名古屋伴手禮霸主，回程機場直接買不佔行程行李', where: '中部國際機場 4F' },
+  { id: 'h12', m: 'home', day: 'd5', store: 'souvenir', tax: 'consumable', name: 'Sugar Butter Tree 名古屋限定「西尾抹茶」', jp: 'シュガーバターの木 お抹茶ショコラ（名古屋限定）', note: '抹茶控社群必囤限定口味，濃郁不死甜', where: 'JR 名古屋站／中部國際機場' },
+  { id: 'h13', m: 'home', day: 'd5', store: 'souvenir', tax: 'consumable', name: '青柳總本家 小倉紅豆奶油夾心餅／青蛙饅頭', jp: '青柳総本家 小倉サンド ／ カエルまんじゅう', note: '名古屋 140 年老字號新包裝，送親友同事體面', where: 'JR 名古屋站／中部國際機場' }
+];
+
+const DAYS = [
+  { id: 'd1', tag: '階段 1｜D1–D2 晚上', title: '名站商圈：櫻通口出發 ↺ 順路環狀動線', sub: '從名站櫻通口飯店地下直通 Unimall 出發，先逛東側室內連通區、最後沿地下街買完藥妝輕鬆回飯店',
+    travelMode: 'walking',
+    alertIcon: 'snow',
+    alert: '重要提醒：D3 高山纜車山頂氣溫極低（約 -10℃），發熱衣、刷毛褲、保暖襪、防風外套與冬季保濕／喉嚨備品請在前兩晚買齊。',
+    stops: [
+      { n: '起點：名站櫻通口側飯店（Unimall 直通）', walk: '出發點', lat: 35.1693, lng: 136.8861, map: 'ユニモール 名古屋駅 桜通口', d: '下樓即進 Unimall 地下連通道，推嬰兒車免吹寒風往西北進名站' },
+      { n: '1. JR Gate Tower 11F UNIQLO＋GU ＆ 9F Bic Camera', walk: '地下連通 5 分', lat: 35.1722, lng: 136.8826, map: 'JRゲートタワー 名古屋', d: '先在 11F 補齊防寒衣；同棟 9F Bic Camera 先找吸鼻器配件（有貨就免過車站）' },
+      { n: '2. JR 名古屋高島屋｜HANDS', walk: '同側室內連通', lat: 35.1710, lng: 136.8824, map: 'ハンズ名古屋店 ジェイアール名古屋タカシマヤ', d: '室內連通不用出門吹風；補 MARNA 水垢布、收納，館內有免稅櫃檯' },
+      { n: '3. 太閣通口備案：Bic 名站西店／ESCA 無印', walk: '穿過車站 4 分', lat: 35.1707, lng: 136.8800, map: 'ビックカメラ 名古屋駅西店', d: '僅當 Gate Tower 9F 缺貨時再穿去西側；順逛旁邊 ESCA 地下街小補貨' },
+      { n: '4. Unimall 地下街藥妝收尾（松本清／SUGI）↺ 回飯店', walk: '順路回飯店 3 分', lat: 35.1699, lng: 136.8848, map: 'マツモトキヨシ ユニモール店 名古屋', d: '買最重的乳液、IHADA、喉嚨噴霧、暖足貼，買完沿地下道直走回飯店放貨' }
+    ] },
+  { id: 'd2', tag: '階段 2｜D2 白天', title: '麵包超人博物館＋三井 Outlet Park 長島', sub: '名站搭直達巴士出發，寶寶放電後推車逛 Outlet',
+    travelMode: 'walking',
+    stops: [
+      { n: '麵包超人兒童博物館', walk: '名鐵巴士 50 分', lat: 35.0315, lng: 136.7302, map: '名古屋アンパンマンこどもミュージアム＆パーク', d: '寶寶放電＋限定周邊' },
+      { n: '三井 Outlet Park 長島', walk: '步行 3 分', lat: 35.0277, lng: 136.7294, map: '三井アウトレットパーク ジャズドリーム長島', d: 'ASICS／月星學步鞋、日系童裝、mont-bell、BEAMS、gelato pique；有哺乳室與嬰兒車租借' }
+    ] },
+  { id: 'd4', tag: '階段 3｜D4 下午～晚上', title: '榮商圈：由西向東一條龍（終點搭地鐵回櫻通口）', sub: '先從最西端 MUJI 開逛，沿同一複合棟一路往東到中日大樓搭東山線回名站，零回頭路',
+    travelMode: 'walking',
+    alertIcon: 'alert',
+    alert: '備案：D1 沒買到吸鼻器配件或想逛母嬰餐具時，早上搭地下鐵名港線到「港區役所站」逛 LaLaport 名古屋港 AQULS（阿卡將本舖），中午後再北上到榮。',
+    stops: [
+      { n: '1. Maruei Galleria｜無印良品旗艦店', walk: '榮站 8 號口西行 3 分', lat: 35.1684, lng: 136.9052, map: 'マルエイガレリア 無印良品', d: '從最西端開逛東海最大 MUJI（限定零食、調理包），買完往東移動不走回頭路' },
+      { n: '2. SKYLE 5F–7F｜UNIQLO・GU・大創', walk: '往東過馬路 1 分', lat: 35.1684, lng: 136.9061, map: 'スカイル 名古屋栄', d: '5F UNIQLO＋6F GU＋7F 大創＆Standard Products（先買壓縮袋裝戰利品）' },
+      { n: '3. SAKAE NOVA（榮 LOFT）＆ MELSA 4F（3COINS）', walk: '同區室內連通', lat: 35.1686, lng: 136.9065, map: 'メルサ栄本店 3COINS', d: '與 SKYLE 相連成一區；一次買齊 MARNA 水垢布、美妝工具、3COINS 收納與壓縮機' },
+      { n: '4. 中日大樓 2F｜mont-bell', walk: '往東步行 3 分', lat: 35.1684, lng: 136.9096, map: '中日ビル モンベル 名古屋栄', d: 'D2 沒去 Outlet 的話必逛這站；就在地鐵榮站上方' },
+      { n: '5. 中日大樓 B1F 松本清（或 SUGI 藥局）→ 地鐵返程', walk: '下樓直達榮站 13 號口', lat: 35.1685, lng: 136.9094, map: 'マツモトキヨシ 中日ビル店 名古屋', d: '終點站買齊最重的藥妝，下樓直接搭東山線回名站，再走 Unimall 地下道回飯店最省力' }
+    ] },
+  { id: 'd5', tag: '階段 4｜D5 回程', title: '名古屋站＆中部國際機場：伴手禮收尾', sub: '退房寄放行李後於名站或機場一次買齊限定伴手禮',
+    travelMode: 'transit',
+    stops: [
+      { n: 'JR 名古屋站｜Grand Kiosk／Gift Kiosk', walk: '飯店步行 5 分進站', lat: 35.1709, lng: 136.8815, map: 'グランドキヨスク名古屋', d: '青柳總本家小倉夾心餅、Sugar Butter Tree 西尾抹茶限定款一站買齊' },
+      { n: '中部國際機場 4F｜蝦仙貝之里／銘品館', walk: 'μ-SKY 28 分', lat: 34.8584, lng: 136.8054, map: '中部国際空港 第1ターミナル えびせんべいの里', d: '必買綜合蝦餅與最後土產補貨，可直接裝箱或手提上機' }
+    ] }
+];
+
+const STORE_KEY = 'nagoya_shopping_checked_v1';
+const RATE_KEY = 'nagoya_shopping_rate_v1';
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { checked = {}; }
+
+let view = 'route';
+let storeFilter = 'all';
+let memberFilter = 'all';
+let onlyUnbought = false;
+let activePhrase = 'where';
+let pendingSyncIds = null;
+let toastTimer = null;
+let calcBasket = [];
+const openGroups = new Set();
+const openMaps = new Set();
+const mapInstances = new Map();
+let leafletPromise = null;
+const $ = (id) => document.getElementById(id);
+
+function ico(name, cls = 'ico-sm') {
+  return `<svg class="ico ${cls}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function mapUrl(query) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+}
+function routeDirUrl(day) {
+  const stops = day.stops;
+  const origin = encodeURIComponent(stops[0].map);
+  const dest = encodeURIComponent(stops[stops.length - 1].map);
+  const mid = stops.slice(1, -1).map((s) => encodeURIComponent(s.map)).join('|');
+  const mode = day.travelMode || 'walking';
+  return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}${mid ? `&waypoints=${mid}` : ''}&travelmode=${mode}`;
+}
+
+/* ── 按需載入 Leaflet 互動地圖（不點擊展開時零外部請求） ── */
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletPromise) return leafletPromise;
+  leafletPromise = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    css.crossOrigin = 'anonymous';
+    document.head.appendChild(css);
+
+    const js = document.createElement('script');
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    js.crossOrigin = 'anonymous';
+    js.onload = () => resolve(window.L);
+    js.onerror = () => { leafletPromise = null; reject(new Error('Leaflet load failed')); };
+    document.head.appendChild(js);
+  });
+  return leafletPromise;
+}
+
+async function mountDayMap(dayId) {
+  const panel = document.getElementById(`mapPanel-${dayId}`);
+  if (!panel) return;
+  const day = DAYS.find((d) => d.id === dayId);
+  if (!day) return;
+
+  panel.innerHTML = `<div class="map-canvas" id="mapCanvas-${dayId}" aria-label="${esc(day.title)} 互動路線圖"></div>`;
+  try {
+    const L = await loadLeaflet();
+    const canvas = document.getElementById(`mapCanvas-${dayId}`);
+    if (!canvas) return;
+
+    const prev = mapInstances.get(dayId);
+    if (prev) prev.map.remove();
+
+    const map = L.map(canvas, { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const latlngs = [];
+    const markers = [];
+    day.stops.forEach((s, idx) => {
+      const pt = [s.lat, s.lng];
+      latlngs.push(pt);
+      const pin = L.divIcon({
+        className: '',
+        html: `<div class="stop-pin">${idx + 1}</div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14]
+      });
+      const popup = `<div class="popup-title">${esc(s.n)}</div>
+        <div class="popup-desc">${esc(s.d)}</div>
+        <a class="popup-nav" href="${mapUrl(s.map)}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 導航 →</a>`;
+      const m = L.marker(pt, { icon: pin }).addTo(map).bindPopup(popup);
+      markers.push(m);
+    });
+
+    if (latlngs.length > 1) {
+      L.polyline(latlngs, { color: '#ea7b0c', weight: 3, dashArray: '6 8', opacity: 0.9 }).addTo(map);
+      map.fitBounds(latlngs, { padding: [32, 32], maxZoom: 17 });
+    } else if (latlngs.length === 1) {
+      map.setView(latlngs[0], 16);
+    }
+
+    mapInstances.set(dayId, { map, markers });
+  } catch {
+    panel.innerHTML = '<div class="map-fallback">目前無法載入地圖底圖（可能離線中），請改用上方「導航」或「整條路線」連結。</div>';
+  }
+}
+function hasQuery() {
+  return $('search').value.trim().length > 0;
+}
+function matches(item) {
+  if (onlyUnbought && checked[item.id]) return false;
+  const q = $('search').value.trim().toLowerCase();
+  if (!q) return true;
+  const st = STORES[item.store];
+  return [item.name, item.jp, item.note, item.where, st?.name || '', st?.loc || ''].join(' ').toLowerCase().includes(q);
+}
+
+/* ── Toast 輕提示與復原 ── */
+function showToast(msg, undoFn = null) {
+  clearTimeout(toastTimer);
+  $('toastMsg').textContent = msg;
+  const undoBtn = $('toastUndo');
+  if (undoFn) {
+    undoBtn.hidden = false;
+    undoBtn.onclick = () => {
+      undoFn();
+      $('toast').hidden = true;
+      clearTimeout(toastTimer);
+    };
+  } else {
+    undoBtn.hidden = true;
+    undoBtn.onclick = null;
+  }
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3800);
+}
+
+function itemHTML(item) {
+  const done = !!checked[item.id];
+  const prioClass = item.hot ? ' priority-hot' : item.cold ? ' priority-cold' : '';
+  const taxBadge = item.tax === 'consumable'
+    ? `<span class="badge b-seal" title="與一般品合併退稅會全部封袋">${ico('package')}消耗品（封袋）</span>`
+    : `<span class="badge b-open" title="單獨結帳可立即拆封使用">${ico('bag')}一般品（可拆）</span>`;
+  return `<article class="item${prioClass}${done ? ' done' : ''}">
+    <label class="item-label">
+      <input type="checkbox" class="item-check" data-id="${item.id}" ${done ? 'checked' : ''}>
+      <div class="item-body">
+        <div class="item-meta">
+          <span class="badge b-${item.m}">${MEMBERS[item.m].label}</span>
+          ${item.hot ? `<span class="badge b-hot">${ico('flame')}優先必搶</span>` : ''}
+          ${item.cold ? `<span class="badge b-cold">${ico('snow')}防寒急用</span>` : ''}
+          ${taxBadge}
+          ${item.price ? `<span class="price">${esc(item.price)}</span>` : ''}
+        </div>
+        <div class="name">${esc(item.name)}</div>
+        <span class="jp-pill" lang="ja"><span class="jp-tag">JP</span><span>${esc(item.jp)}</span></span>
+        <div class="note">${esc(item.note)}</div>
+      </div>
+    </label>
+    <div class="item-footer">
+      <span class="where">${ico('pin')}${esc(item.where)}</span>
+      <button type="button" class="ask-btn" data-ask="${item.id}">${ico('msg')}問店員／實品照</button>
+    </div>
+  </article>`;
+}
+
+function storeGroupHTML(groupKey, storeId, visibleItems, allItemsInScope, forceOpen = false) {
+  const st = STORES[storeId];
+  const doneCount = allItemsInScope.filter((i) => checked[i.id]).length;
+  const totalCount = allItemsInScope.length;
+  const unboughtIds = allItemsInScope.filter((i) => !checked[i.id]).map((i) => i.id);
+  const allDone = doneCount === totalCount && totalCount > 0;
+  const isOpen = forceOpen || openGroups.has(groupKey);
+  const askLabel = unboughtIds.length > 0
+    ? `問這店未買 (${unboughtIds.length} 項)`
+    : `問這店全部 (${totalCount} 項)`;
+  const askIds = (unboughtIds.length > 0 ? unboughtIds : allItemsInScope.map((i) => i.id)).join(',');
+
+  return `<details class="store-group" data-group="${groupKey}" ${isOpen ? 'open' : ''}>
+    <summary class="store-summary">
+      <span class="store-chevron" aria-hidden="true">${ico('chevron', 'ico-md')}</span>
+      <span class="store-info">
+        <span class="store-name">${ico('store', 'ico-md')}${esc(st.name)}</span>
+        <span class="store-loc">${esc(st.loc)}</span>
+      </span>
+      <span class="store-count${allDone ? ' all-done' : ''}">${allDone ? ico('check') : ''}${doneCount}/${totalCount}</span>
+    </summary>
+    <div class="store-toolbar">
+      <a class="store-action-btn" href="${mapUrl(st.map)}" target="_blank" rel="noopener noreferrer">${ico('nav')}Google Maps 導航</a>
+      <button type="button" class="store-action-btn ask-store" data-ask-batch="${askIds}" data-ask-title="${esc(st.name)}">${ico('msg')}${askLabel}</button>
+    </div>
+    <div class="store-items">
+      ${visibleItems.map(itemHTML).join('')}
+    </div>
+  </details>`;
+}
+
+function syncExpandButton(container, btn) {
+  if (!container || !btn) return;
+  const groups = [...container.querySelectorAll('details.store-group')];
+  const allOpen = groups.length > 0 && groups.every((d) => d.open);
+  btn.setAttribute('aria-expanded', allOpen);
+  btn.textContent = allOpen ? '全部收合' : '全部展開';
+}
+
+function renderRoute() {
+  const searching = hasQuery();
+  $('routeView').innerHTML = DAYS.map((d) => {
+    const allDayItems = ITEMS.filter((i) => i.day === d.id);
+    const doneDay = allDayItems.filter((i) => checked[i.id]).length;
+    const allDone = doneDay === allDayItems.length && allDayItems.length > 0;
+
+    const storeIds = STORE_ORDER.filter((sid) => allDayItems.some((i) => i.store === sid));
+    const groupsHTML = storeIds.map((sid) => {
+      const scopeItems = allDayItems.filter((i) => i.store === sid);
+      const visibleItems = scopeItems.filter(matches);
+      if (!visibleItems.length) return '';
+      return storeGroupHTML(`route:${d.id}:${sid}`, sid, visibleItems, scopeItems, searching);
+    }).filter(Boolean).join('');
+
+    return `<article class="day" data-day="${d.id}">
+      <div class="day-head">
+        <span class="day-tag">${d.tag}</span>
+        <span class="day-count${allDone ? ' all-done' : ''}">${doneDay}/${allDayItems.length}</span>
+      </div>
+      <h2>${d.title}</h2>
+      <p class="sub">${d.sub}</p>
+      ${d.alert ? `<div class="alert">${ico(d.alertIcon || 'alert', 'ico-md')}<span>${d.alert}</span></div>` : ''}
+      <div class="stops-box">
+        <div class="stops-head">
+          <div class="stops-title">${ico('route')}櫃位與逛街順序</div>
+          <div class="stops-actions">
+            <button type="button" class="route-map-btn" data-toggle-map="${d.id}" aria-expanded="${openMaps.has(d.id)}">${ico('map')}${openMaps.has(d.id) ? '收合地圖' : '展開路線圖'}</button>
+            <a class="route-map-btn" href="${routeDirUrl(d)}" target="_blank" rel="noopener noreferrer">${ico('nav')}整條路線</a>
+          </div>
+        </div>
+        <div class="map-panel" id="mapPanel-${d.id}" ${openMaps.has(d.id) ? '' : 'hidden'}></div>
+        <ol class="stops">${d.stops.map((s, idx) => `<li class="focusable-stop" data-focus-day="${d.id}" data-focus-idx="${idx}">
+          <div class="stop-top">
+            <b>${esc(s.n)}</b>
+            <span class="stop-badges">
+              ${s.walk ? `<span class="walk-chip">${ico('clock')}${esc(s.walk)}</span>` : ''}
+              ${s.map ? `<a class="map-link" href="${mapUrl(s.map)}" target="_blank" rel="noopener noreferrer">${ico('nav')}導航</a>` : ''}
+            </span>
+          </div>
+          <span class="stop-desc">${esc(s.d)}</span>
+        </li>`).join('')}</ol>
+      </div>
+      ${groupsHTML ? `<div class="section-bar">
+        <span class="section-bar-label">${ico('store')}本區必買（點店家展開清單）</span>
+        <button type="button" class="expand-all-btn" data-expand-day="${d.id}" aria-expanded="false">全部展開</button>
+      </div>
+      <div class="store-groups">${groupsHTML}</div>` : '<div class="empty">沒有符合條件的商品</div>'}
+    </article>`;
+  }).join('');
+
+  for (const dayEl of $('routeView').querySelectorAll('article.day')) {
+    syncExpandButton(dayEl, dayEl.querySelector('[data-expand-day]'));
+  }
+  for (const dayId of openMaps) {
+    mountDayMap(dayId);
+  }
+}
+
+function renderStore() {
+  const searching = hasQuery();
+  const pills = [['all', '全部店家'], ...STORE_ORDER.map((sid) => [sid, STORES[sid].short])];
+  $('storePills').innerHTML = pills.map(([k, label]) =>
+    `<button type="button" data-store-filter="${k}" aria-pressed="${storeFilter === k}">${esc(label)}</button>`).join('');
+
+  const targetStores = storeFilter === 'all' ? STORE_ORDER : [storeFilter];
+  const groupsHTML = targetStores.map((sid) => {
+    const scopeItems = ITEMS.filter((i) => i.store === sid);
+    const visibleItems = scopeItems.filter(matches);
+    if (!visibleItems.length) return '';
+    return storeGroupHTML(`store:${sid}`, sid, visibleItems, scopeItems, searching || storeFilter !== 'all');
+  }).filter(Boolean).join('');
+
+  $('storeList').innerHTML = groupsHTML || '<div class="empty">沒有符合條件的商品</div>';
+  const visibleStoreCount = $('storeList').querySelectorAll('details.store-group').length;
+  $('storeSummaryLabel').innerHTML = storeFilter === 'all'
+    ? `${ico('store')}共 ${visibleStoreCount} 間店家／品牌（點開看該店必買）`
+    : `${ico('store')}${esc(STORES[storeFilter].name)}（跨行程全部品項）`;
+  syncExpandButton($('storeList'), $('storeExpandAll'));
+}
+
+function renderMember() {
+  const pills = [
+    ['all', '全部項目'],
+    ...Object.entries(MEMBERS).map(([k, v]) => [k, v.full]),
+    ['cold', `${ico('snow')}高山防寒急用`]
+  ];
+  $('memberPills').innerHTML = pills.map(([k, label]) =>
+    `<button type="button" data-filter="${k}" aria-pressed="${memberFilter === k}">${label}</button>`).join('');
+
+  const groups = Object.keys(MEMBERS).map((m) => {
+    const items = ITEMS.filter((i) => i.m === m && matches(i)
+      && (memberFilter === 'all' || memberFilter === m || (memberFilter === 'cold' && i.cold)));
+    return items.length
+      ? `<div class="group-title"><span class="m-dot dot-${m}" aria-hidden="true"></span>${MEMBERS[m].full}</div><div class="items-list">${items.map(itemHTML).join('')}</div>`
+      : '';
+  }).join('');
+  $('memberList').innerHTML = groups || '<div class="empty">沒有符合條件的商品</div>';
+}
+
+function renderProgress() {
+  const done = ITEMS.filter((i) => checked[i.id]).length;
+  const pct = ITEMS.length ? Math.round((done / ITEMS.length) * 100) : 0;
+  $('progressText').innerHTML = `<b>${done}</b> / ${ITEMS.length}`;
+  $('progressPct').textContent = `${pct}%`;
+  $('barFill').style.inlineSize = `${pct}%`;
+
+  $('memberProgress').innerHTML = Object.entries(MEMBERS).map(([k, m]) => {
+    const scope = ITEMS.filter((i) => i.m === k);
+    const d = scope.filter((i) => checked[i.id]).length;
+    const allDone = d === scope.length && scope.length > 0;
+    return `<button type="button" class="mp-chip${allDone ? ' all-done' : ''}" data-jump-member="${k}">
+      <span class="m-dot dot-${k}" aria-hidden="true"></span>${m.label} <b>${d}</b>/${scope.length}
+    </button>`;
+  }).join('');
+}
+
+function render() {
+  if (view === 'route') renderRoute();
+  else if (view === 'store') renderStore();
+  else renderMember();
+  renderProgress();
+}
+
+function setView(v) {
+  view = v;
+  $('routeView').hidden = v !== 'route';
+  $('storeView').hidden = v !== 'store';
+  $('memberView').hidden = v !== 'member';
+  for (const tab of document.querySelectorAll('[role="tab"]')) {
+    const selected = tab.dataset.view === v;
+    tab.setAttribute('aria-selected', selected);
+    tab.tabIndex = selected ? 0 : -1;
+  }
+  render();
+}
+
+/* ── 店員溝通大字卡 ── */
+function renderPhraseTabs() {
+  $('phraseTabs').innerHTML = PHRASES.map((p) =>
+    `<button type="button" data-phrase="${p.id}" aria-pressed="${activePhrase === p.id}">${ico(p.icon)}${p.label}</button>`).join('');
+  const cur = PHRASES.find((p) => p.id === activePhrase) || PHRASES[0];
+  $('dialogPhraseJp').textContent = cur.jp;
+  $('dialogPhraseZh').textContent = cur.zh;
+}
+
+function renderStaffCards(items, title, phraseId = 'where') {
+  activePhrase = phraseId;
+  $('dialogTitle').textContent = title;
+  renderPhraseTabs();
+  $('copyStatus').textContent = '';
+
+  $('dialogCards').innerHTML = items.map((item, idx) => {
+    const searchUrl = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(item.jp);
+    const chipLabel = items.length > 1 ? `${idx + 1}. ${item.name}` : item.name;
+    return `<div class="staff-item${idx % 2 === 1 ? ' alt' : ''}">
+      <div class="staff-item-top">
+        <span class="staff-chip">${esc(chipLabel)}</span>
+        ${item.jan ? `<span class="staff-jan">JAN: ${esc(item.jan)}</span>` : ''}
+      </div>
+      <div class="staff-jp" lang="ja">${esc(item.jp)}</div>
+      <div class="staff-foot">
+        <span class="staff-hint">${ico('pin')}${esc(item.hint || item.where)}</span>
+        <div class="card-actions">
+          <a class="mini-btn" href="${searchUrl}" target="_blank" rel="noopener noreferrer">${ico('search')}實品照</a>
+          <button type="button" class="mini-btn" data-copy="${esc(item.jp)}">${ico('copy')}複製日文</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const dialog = $('staffCard');
+  dialog.removeAttribute('data-closing');
+  dialog.showModal();
+}
+
+function openCard(id) {
+  const item = ITEMS.find((i) => i.id === id);
+  if (item) renderStaffCards([item], '店員溝通小卡', 'where');
+}
+
+function openNasalBundle() {
+  const nasalItems = ITEMS.filter((i) => i.id === 'b1' || i.id === 'b2');
+  renderStaffCards(nasalItems, '店員溝通小卡（吸鼻器耗材）', 'stock');
+}
+
+/* ── 匯率＋免稅門檻試算 ── */
+function initRate() {
+  const saved = localStorage.getItem(RATE_KEY);
+  if (saved && !Number.isNaN(Number(saved))) $('calcRate').value = saved;
+}
+function renderCalc() {
+  const rate = Math.max(0, Number($('calcRate').value) || 0.215);
+  const currentVal = Math.max(0, Number($('calcInput').value) || 0);
+  const basketSum = calcBasket.reduce((a, b) => a + b, 0);
+  const totalJpy = basketSum + currentVal;
+  const totalTwd = Math.round(totalJpy * rate);
+
+  $('calcTotalJpy').textContent = `¥${totalJpy.toLocaleString('ja-JP')}`;
+  $('calcTotalTwd').textContent = `≈ NT$ ${totalTwd.toLocaleString('zh-TW')}`;
+
+  const taxThreshold = 5500;
+  const pct = Math.min(100, Math.round((totalJpy / taxThreshold) * 100));
+  $('calcBarFill').style.inlineSize = `${pct}%`;
+
+  const msgEl = $('calcTaxMsg');
+  if (totalJpy === 0) {
+    msgEl.className = 'calc-tax-msg';
+    msgEl.textContent = '免稅門檻：未稅 ¥5,000（含稅約 ¥5,500）';
+  } else if (totalJpy >= taxThreshold) {
+    const saveJpy = Math.round(totalJpy / 11);
+    const saveTwd = Math.round(saveJpy * rate);
+    msgEl.className = 'calc-tax-msg ok';
+    msgEl.textContent = `已達免稅門檻！預估可退約 ¥${saveJpy.toLocaleString('ja-JP')}（≈ NT$ ${saveTwd}）`;
+  } else {
+    const diff = taxThreshold - totalJpy;
+    msgEl.className = 'calc-tax-msg';
+    msgEl.textContent = `距離含稅免稅門檻（¥5,500）還差 ¥${diff.toLocaleString('ja-JP')}`;
+  }
+
+  $('calcBasket').innerHTML = calcBasket.map((v, idx) =>
+    `<button type="button" class="basket-chip" data-rm-idx="${idx}">¥${v.toLocaleString('ja-JP')} ${ico('x')}</button>`).join('');
+}
+
+function openCalc() {
+  initRate();
+  renderCalc();
+  const d = $('calcDialog');
+  d.removeAttribute('data-closing');
+  d.showModal();
+}
+
+/* ── 夫妻進度網址同步 ── */
+function checkIncomingSync() {
+  const m = location.hash.match(/done=([a-z0-9,]*)/i);
+  if (!m) return;
+  const validIds = new Set(ITEMS.map((i) => i.id));
+  const ids = m[1].split(',').filter((id) => validIds.has(id));
+  pendingSyncIds = ids;
+  $('syncTitle').innerHTML = `${ico('share', 'ico-md')}收到分享的採買進度（共 ${ids.length} 項已買）`;
+  $('syncDesc').textContent = '可選擇「合併進我的清單」保留你已勾選的項目，或直接改用對方清單。';
+  $('syncBanner').hidden = false;
+}
+function clearSyncHash() {
+  pendingSyncIds = null;
+  $('syncBanner').hidden = true;
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+
+/* ── Top-layer 退場動畫偵測與 fallback（Firefox / Safari） ── */
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+async function closeDialog(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const anims = dialog.getAnimations({ subtree: true });
+    if (anims.length > 0) {
+      await Promise.race([
+        Promise.allSettled(anims.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 400))
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.close();
+}
+function bindDialogClose(dialog, closeBtns) {
+  for (const btn of closeBtns) btn.addEventListener('click', () => closeDialog(dialog));
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(dialog); });
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      const inside = r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right;
+      if (!inside) closeDialog(dialog);
+    });
+  }
+}
+
+/* ── 事件綁定 ── */
+const tablist = document.querySelector('.tabs');
+tablist.addEventListener('click', (e) => {
+  const v = e.target.closest('button')?.dataset.view;
+  if (v) setView(v);
+});
+tablist.addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const i = tabs.indexOf(document.activeElement);
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+    : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  e.preventDefault();
+  tabs[next].focus();
+  setView(tabs[next].dataset.view);
+});
+
+$('memberProgress').addEventListener('click', (e) => {
+  const m = e.target.closest('[data-jump-member]')?.dataset.jumpMember;
+  if (!m) return;
+  memberFilter = m;
+  setView('member');
+});
+$('storePills').addEventListener('click', (e) => {
+  const f = e.target.closest('button')?.dataset.storeFilter;
+  if (f) { storeFilter = f; renderStore(); }
+});
+$('storeExpandAll').addEventListener('click', () => {
+  const expand = $('storeExpandAll').getAttribute('aria-expanded') !== 'true';
+  for (const d of $('storeList').querySelectorAll('details.store-group')) {
+    d.open = expand;
+    if (expand) openGroups.add(d.dataset.group); else openGroups.delete(d.dataset.group);
+  }
+  syncExpandButton($('storeList'), $('storeExpandAll'));
+});
+$('memberPills').addEventListener('click', (e) => {
+  const f = e.target.closest('button')?.dataset.filter;
+  if (f) { memberFilter = f; renderMember(); }
+});
+$('search').addEventListener('input', render);
+$('unboughtBtn').addEventListener('click', () => {
+  onlyUnbought = !onlyUnbought;
+  $('unboughtBtn').setAttribute('aria-pressed', onlyUnbought);
+  render();
+});
+
+document.querySelector('main').addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.matches('details.store-group')) return;
+  if (d.open) openGroups.add(d.dataset.group); else openGroups.delete(d.dataset.group);
+  const dayEl = d.closest('article.day');
+  if (dayEl) syncExpandButton(dayEl, dayEl.querySelector('[data-expand-day]'));
+  else if (d.closest('#storeList')) syncExpandButton($('storeList'), $('storeExpandAll'));
+}, { capture: true });
+
+$('openNasalCard').addEventListener('click', openNasalBundle);
+$('fabNasalCard').addEventListener('click', openNasalBundle);
+$('openCalcBtn').addEventListener('click', openCalc);
+$('taxOpenCalcBtn').addEventListener('click', openCalc);
+
+$('taxToggle').addEventListener('click', () => {
+  const panel = $('taxPanel');
+  const open = Boolean(panel.hidden);
+  panel.hidden = open ? false : 'until-found';
+  $('taxToggle').setAttribute('aria-expanded', open);
+});
+$('taxPanel').addEventListener('beforematch', () => {
+  $('taxToggle').setAttribute('aria-expanded', 'true');
+});
+
+$('shareBtn').addEventListener('click', async () => {
+  const ids = ITEMS.filter((i) => checked[i.id]).map((i) => i.id);
+  const url = `${location.origin}${location.pathname}#done=${ids.join(',')}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '名古屋購物進度同步', text: `目前已買 ${ids.length}/${ITEMS.length} 項`, url });
+      return;
+    } catch { /* 使用者取消或環境不支援時改複製連結 */ }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast(`已複製進度連結（${ids.length} 項），傳到 LINE 即可同步`);
+  } catch {
+    prompt('請複製以下連結傳給另一半：', url);
+  }
+});
+
+$('syncMergeBtn').addEventListener('click', () => {
+  if (pendingSyncIds) {
+    for (const id of pendingSyncIds) checked[id] = true;
+    localStorage.setItem(STORE_KEY, JSON.stringify(checked));
+    render();
+    showToast(`已合併 ${pendingSyncIds.length} 項採買進度`);
+  }
+  clearSyncHash();
+});
+$('syncReplaceBtn').addEventListener('click', () => {
+  if (pendingSyncIds) {
+    checked = {};
+    for (const id of pendingSyncIds) checked[id] = true;
+    localStorage.setItem(STORE_KEY, JSON.stringify(checked));
+    render();
+    showToast(`已套用對方的 ${pendingSyncIds.length} 項進度`);
+  }
+  clearSyncHash();
+});
+$('syncIgnoreBtn').addEventListener('click', clearSyncHash);
+
+document.querySelector('main').addEventListener('click', (e) => {
+  const toggleMapBtn = e.target.closest('[data-toggle-map]');
+  if (toggleMapBtn) {
+    const dayId = toggleMapBtn.dataset.toggleMap;
+    const panel = document.getElementById(`mapPanel-${dayId}`);
+    const opening = !openMaps.has(dayId);
+    if (opening) {
+      openMaps.add(dayId);
+      panel.hidden = false;
+      toggleMapBtn.setAttribute('aria-expanded', 'true');
+      toggleMapBtn.innerHTML = `${ico('map')}收合地圖`;
+      mountDayMap(dayId);
+    } else {
+      openMaps.delete(dayId);
+      panel.hidden = true;
+      toggleMapBtn.setAttribute('aria-expanded', 'false');
+      toggleMapBtn.innerHTML = `${ico('map')}展開路線圖`;
+      const inst = mapInstances.get(dayId);
+      if (inst) { inst.map.remove(); mapInstances.delete(dayId); }
+    }
+    return;
+  }
+  const focusStop = e.target.closest('[data-focus-day]');
+  if (focusStop && !e.target.closest('a')) {
+    const dayId = focusStop.dataset.focusDay;
+    const idx = Number(focusStop.dataset.focusIdx);
+    const inst = mapInstances.get(dayId);
+    if (inst && inst.markers[idx]) {
+      const m = inst.markers[idx];
+      inst.map.panTo(m.getLatLng(), { animate: true });
+      m.openPopup();
+    }
+    return;
+  }
+  const expandDayBtn = e.target.closest('[data-expand-day]');
+  if (expandDayBtn) {
+    const dayEl = expandDayBtn.closest('article.day');
+    const expand = expandDayBtn.getAttribute('aria-expanded') !== 'true';
+    for (const d of dayEl.querySelectorAll('details.store-group')) {
+      d.open = expand;
+      if (expand) openGroups.add(d.dataset.group); else openGroups.delete(d.dataset.group);
+    }
+    syncExpandButton(dayEl, expandDayBtn);
+    return;
+  }
+  const askBatch = e.target.closest('[data-ask-batch]');
+  if (askBatch) {
+    const ids = askBatch.dataset.askBatch.split(',').filter(Boolean);
+    const items = ids.map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean);
+    if (items.length) renderStaffCards(items, `${askBatch.dataset.askTitle}・必買大字卡`, 'where');
+    return;
+  }
+  const ask = e.target.closest('[data-ask]');
+  if (ask) openCard(ask.dataset.ask);
+});
+
+document.querySelector('main').addEventListener('change', (e) => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  const prev = !!checked[id];
+  const next = e.target.checked;
+  if (next) checked[id] = true; else delete checked[id];
+  localStorage.setItem(STORE_KEY, JSON.stringify(checked));
+  render();
+  const item = ITEMS.find((i) => i.id === id);
+  const shortName = item ? item.name.slice(0, 14) + (item.name.length > 14 ? '…' : '') : '';
+  showToast(next ? `已勾選「${shortName}」` : `已取消「${shortName}」`, () => {
+    if (prev) checked[id] = true; else delete checked[id];
+    localStorage.setItem(STORE_KEY, JSON.stringify(checked));
+    render();
+  });
+});
+
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('確定清除所有勾選紀錄？')) return;
+  checked = {};
+  localStorage.removeItem(STORE_KEY);
+  render();
+  showToast('已重置所有勾選紀錄');
+});
+
+$('phraseTabs').addEventListener('click', (e) => {
+  const pid = e.target.closest('[data-phrase]')?.dataset.phrase;
+  if (pid) { activePhrase = pid; renderPhraseTabs(); }
+});
+$('dialogCards').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  try {
+    await navigator.clipboard.writeText(btn.dataset.copy);
+    $('copyStatus').textContent = '已複製日文品名';
+  } catch {
+    $('copyStatus').textContent = '無法自動複製，請長按日文品名選取';
+  }
+});
+
+/* 試算工具事件 */
+$('calcInput').addEventListener('input', renderCalc);
+$('calcRate').addEventListener('input', () => {
+  localStorage.setItem(RATE_KEY, $('calcRate').value);
+  renderCalc();
+});
+$('calcAddBtn').addEventListener('click', () => {
+  const v = Math.round(Number($('calcInput').value) || 0);
+  if (v <= 0) return;
+  calcBasket.push(v);
+  $('calcInput').value = '';
+  renderCalc();
+});
+$('calcBasket').addEventListener('click', (e) => {
+  const idx = e.target.closest('[data-rm-idx]')?.dataset.rmIdx;
+  if (idx === undefined) return;
+  calcBasket.splice(Number(idx), 1);
+  renderCalc();
+});
+$('calcClearBtn').addEventListener('click', () => {
+  calcBasket = [];
+  $('calcInput').value = '';
+  renderCalc();
+});
+
+bindDialogClose($('staffCard'), [$('cardClose'), $('cardCloseX')]);
+bindDialogClose($('calcDialog'), [$('calcClose'), $('calcCloseX')]);
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+window.addEventListener('hashchange', checkIncomingSync);
+checkIncomingSync();
+render();
+</script>
+</body>
+</html>
