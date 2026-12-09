@@ -1,5 +1,5 @@
 // 輕量離線快取：網路優先，無網路或地下街訊號差時改讀快取
-const CACHE_NAME = 'nagoya-shopping-v5';
+const CACHE_NAME = 'nagoya-shopping-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
