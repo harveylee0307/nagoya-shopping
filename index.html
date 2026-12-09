@@ -396,44 +396,44 @@
     border-color: var(--cold);
   }
 
-  /* 快捷功能卡 */
+  /* 快捷功能卡（手機版維持左右並排精簡高度，讓首屏直接看到動線） */
   .quick-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 10px;
-    margin-block-end: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-block-end: 10px;
   }
 
   .cta-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     inline-size: 100%;
     text-align: start;
     border: 0;
-    border-radius: 16px;
-    padding: 13px 16px;
+    border-radius: 14px;
+    padding: 10px 12px;
     background: linear-gradient(135deg, var(--amber-start), var(--amber-end));
     color: var(--amber-ink);
     cursor: pointer;
-    box-shadow: 0 6px 18px rgb(217 107 6 / .25);
+    box-shadow: 0 4px 14px rgb(217 107 6 / .22);
     transition: transform .15s ease, filter .15s ease;
   }
   .cta-card:hover { filter: brightness(1.04); }
   .cta-card:active { transform: scale(.99); }
   .cta-card small {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     opacity: .9;
-    margin-block-end: 2px;
+    margin-block-end: 1px;
   }
   .cta-card strong {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 15px;
+    gap: 5px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: -.01em;
   }
@@ -441,9 +441,9 @@
     flex: none;
     display: grid;
     place-items: center;
-    inline-size: 36px;
-    block-size: 36px;
-    border-radius: 11px;
+    inline-size: 30px;
+    block-size: 30px;
+    border-radius: 9px;
     background: rgb(255 255 255 / .18);
   }
 
@@ -452,13 +452,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     inline-size: 100%;
     text-align: start;
-    padding: 13px 16px;
+    padding: 10px 12px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 14px;
     box-shadow: var(--shadow-sm);
     cursor: pointer;
     transition: border-color .2s, background .15s;
@@ -467,16 +467,16 @@
   .tax-trigger[aria-expanded="true"] { border-color: var(--teal-line); }
   .tax-summary-text small {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--teal);
-    margin-block-end: 2px;
+    margin-block-end: 1px;
   }
   .tax-summary-text strong {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 15px;
+    gap: 5px;
+    font-size: 13.5px;
     font-weight: 800;
     color: var(--ink);
   }
@@ -628,33 +628,56 @@
     border-color: var(--dark-pill);
   }
 
-  /* ── 階段大卡（依採買動線） ── */
+  /* ── 階段大卡（可收合 details，預設只展開目前階段減少滑動負擔） ── */
   .day {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 16px;
-    margin-block-end: 16px;
+    border-radius: 18px;
+    margin-block-end: 12px;
     box-shadow: var(--shadow-md);
   }
+  .day-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-radius: 18px;
+  }
+  .day-summary::-webkit-details-marker { display: none; }
+  .day-chevron {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    rotate: -90deg;
+  }
+  .day[open] > .day-summary .day-chevron { rotate: 0deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .day-chevron { transition: rotate .2s ease; }
+  }
+  .day-summary-main { flex: 1; min-inline-size: 0; }
   .day-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-block-end: 8px;
+    gap: 8px;
+    margin-block-end: 4px;
   }
   .day-tag {
     display: inline-block;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     color: var(--dark-pill-ink);
     background: var(--dark-pill);
-    padding: 3px 11px;
+    padding: 2px 9px;
     border-radius: 999px;
     letter-spacing: .01em;
   }
   .day-count {
+    flex: none;
     font-size: 12px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
@@ -669,17 +692,21 @@
     color: var(--teal);
     border-color: var(--teal-line);
   }
-  .day h2 {
-    font-size: 18px;
+  .day-title {
+    display: block;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: -.015em;
-    margin: 0 0 3px;
-    text-wrap: balance;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .day-body {
+    padding: 0 16px 16px;
   }
   .day .sub {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
-    margin: 0 0 12px;
+    margin: 0 0 10px;
   }
 
   .alert {
@@ -1035,26 +1062,33 @@
   .store-items .item.priority-hot  { border-inline-start: 3.5px solid var(--amber-start); }
   .store-items .item.done { background: var(--surface-done); }
 
-  /* ── 商品卡片 ── */
-  .items-list { display: grid; gap: 10px; }
+  /* ── 商品卡片（精簡掃描列＋點開看日文與備註詳情） ── */
+  .items-list { display: grid; gap: 8px; }
   .item {
     position: relative;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 13px 14px;
+    border-radius: 14px;
+    padding: 11px 12px;
     box-shadow: var(--shadow-sm);
     transition: background .18s, border-color .18s, opacity .18s;
   }
   .item.priority-cold { border-inline-start: 4px solid var(--cold); }
   .item.priority-hot  { border-inline-start: 4px solid var(--amber-start); }
   .item:hover { border-color: var(--line-strong); }
-  .item.done { background: var(--surface-done); opacity: .66; }
+  .item.done { background: var(--surface-done); opacity: .62; }
   .item.done .name { text-decoration: line-through; color: var(--muted); }
 
-  .item-label {
+  .item-row {
     display: flex;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .item-label {
+    flex: 1;
+    min-inline-size: 0;
+    display: flex;
+    gap: 10px;
     align-items: flex-start;
     cursor: pointer;
   }
@@ -1063,9 +1097,9 @@
     appearance: none;
     -webkit-appearance: none;
     flex: none;
-    inline-size: 24px;
-    block-size: 24px;
-    margin: 1px 0 0;
+    inline-size: 22px;
+    block-size: 22px;
+    margin: 2px 0 0;
     border-radius: 50%;
     border: 2px solid var(--line-strong);
     background: var(--surface);
@@ -1076,32 +1110,38 @@
   }
   .item-check::after {
     content: "";
-    inline-size: 6px;
-    block-size: 10px;
+    inline-size: 5.5px;
+    block-size: 9px;
     border: solid transparent;
-    border-width: 0 2.4px 2.4px 0;
+    border-width: 0 2.2px 2.2px 0;
     transform: translateY(-1px) rotate(45deg);
   }
   .item-check:checked { background: var(--teal); border-color: var(--teal); }
   .item-check:checked::after { border-color: #ffffff; }
 
   .item-body { flex: 1; min-inline-size: 0; }
+  .name {
+    font-weight: 800;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
   .item-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 5px;
-    margin-block-end: 5px;
+    margin-block-start: 4px;
   }
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 11px;
+    gap: 3px;
+    font-size: 10.5px;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 1px 7px;
     border-radius: 999px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
   .b-baby { background: var(--baby-bg); color: var(--baby-ink); }
   .b-mom  { background: var(--mom-bg);  color: var(--mom-ink); }
@@ -1110,26 +1150,50 @@
   .b-cold { background: var(--cold-bg); color: var(--cold); }
   .b-hot  { background: var(--kicker-bg); color: var(--kicker-ink); }
   .b-seal { background: var(--seal-bg); color: var(--seal-ink); }
-  .b-open { background: var(--open-bg); color: var(--open-ink); }
 
   .price {
-    margin-inline-start: auto;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     color: var(--price);
     font-variant-numeric: tabular-nums;
   }
-  .name {
-    font-weight: 800;
-    font-size: 15px;
-    line-height: 1.45;
-    color: var(--ink);
+  .item-quick-actions {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .item-ico-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    min-block-size: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .item-ico-btn:hover { background: var(--surface-muted); color: var(--ink); border-color: var(--line-strong); }
+  .item-ico-btn.ask-ico { color: var(--amber-start); }
+  .item-ico-btn[aria-expanded="true"] .ico { rotate: 180deg; }
+  @media (pointer: coarse) {
+    .item-ico-btn { inline-size: 38px; block-size: 38px; min-block-size: 38px; }
+  }
+
+  /* 商品詳情折疊區（點開才看日文品名、備註、地點） */
+  .item-extra {
+    margin-block-start: 8px;
+    padding-inline-start: 32px;
+    display: grid;
+    gap: 5px;
   }
   .jp-pill {
     display: flex;
     align-items: baseline;
     gap: 6px;
-    margin-block: 5px 6px;
     padding: 4px 8px;
     border-radius: 8px;
     background: var(--surface-muted);
@@ -1149,48 +1213,17 @@
     border-radius: 4px;
   }
   .note {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-soft);
-    line-height: 1.6;
-  }
-  .item-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-block-start: 8px;
-    padding-inline-start: 36px;
+    line-height: 1.55;
   }
   .where {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--teal);
-  }
-  .ask-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid var(--line);
-    background: var(--surface-soft);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 4px 12px;
     font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
-    min-block-size: 30px;
-    transition: background .15s, border-color .15s;
-  }
-  @media (pointer: coarse) {
-    .ask-btn { min-block-size: 40px; padding: 6px 14px; }
-  }
-  .ask-btn:hover {
-    background: var(--surface-muted);
-    border-color: var(--line-strong);
+    color: var(--teal);
   }
 
   .group-title {
@@ -1624,16 +1657,12 @@
     main {
       padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
     }
-    .day {
-      padding: 14px 12px;
-      border-radius: 16px;
-    }
+    .day { border-radius: 16px; }
+    .day-summary { padding: 12px; }
+    .day-body { padding: 0 12px 12px; }
     .stops-box { padding: 11px; }
     .store-summary { padding: 11px 12px; gap: 8px; }
-    .item { padding: 12px; }
-    .item-label { gap: 10px; }
-    .item-check { inline-size: 22px; block-size: 22px; }
-    .item-footer { padding-inline-start: 32px; }
+    .cta-icon { display: none; }
     .fab {
       inline-size: 48px;
       block-size: 48px;
@@ -1745,18 +1774,18 @@
   <div class="quick-grid">
     <button type="button" class="cta-card" id="openNasalCard">
       <span>
-        <small>Bic Camera / 阿卡將必備</small>
-        <strong><svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-msg"/></svg>店員溝通大字卡</strong>
+        <small>吸鼻器必備</small>
+        <strong><svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-msg"/></svg>店員大字卡</strong>
       </span>
       <span class="cta-icon" aria-hidden="true">
-        <svg class="ico ico-lg" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+        <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
       </span>
     </button>
 
     <button type="button" class="tax-trigger" id="taxToggle" aria-expanded="false">
       <span class="tax-summary-text">
-        <small>退稅打包必看</small>
-        <strong><svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg>退稅分開結帳提醒</strong>
+        <small>結帳必看</small>
+        <strong><svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-receipt"/></svg>退稅提醒</strong>
       </span>
       <span class="tax-chevron" aria-hidden="true">
         <svg class="ico ico-md" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
@@ -1965,39 +1994,39 @@ const ITEMS = [
 ];
 
 const DAYS = [
-  { id: 'd1', tag: '階段 1｜D1–D2 晚上', title: '名站商圈：櫻通口出發 ↺ 順路環狀動線', sub: '從名站櫻通口飯店地下直通 Unimall 出發，先逛東側室內連通區、最後沿地下街買完藥妝輕鬆回飯店',
+  { id: 'd1', tag: '階段 1｜D1–D2 晚', title: '名站商圈（櫻通口環狀）', sub: 'Unimall 地下連通出發，東側逛完回程買藥妝',
     travelMode: 'walking',
     alertIcon: 'snow',
-    alert: '重要提醒：D3 高山纜車山頂氣溫極低（約 -10℃），發熱衣、刷毛褲、保暖襪、防風外套與冬季保濕／喉嚨備品請在前兩晚買齊。',
+    alert: 'D3 山頂約 -10℃，前兩晚先買齊防寒衣與保濕。',
     stops: [
-      { n: '起點：名站櫻通口側飯店（Unimall 直通）', walk: '出發點', lat: 35.1693, lng: 136.8861, map: 'ユニモール 名古屋駅 桜通口', d: '下樓即進 Unimall 地下連通道，推嬰兒車免吹寒風往西北進名站' },
-      { n: '1. JR Gate Tower 11F UNIQLO＋GU ＆ 9F Bic Camera', walk: '地下連通 5 分', lat: 35.1722, lng: 136.8826, map: 'JRゲートタワー 名古屋', d: '先在 11F 補齊防寒衣；同棟 9F Bic Camera 先找吸鼻器配件（有貨就免過車站）' },
-      { n: '2. JR 名古屋高島屋｜HANDS', walk: '同側室內連通', lat: 35.1710, lng: 136.8824, map: 'ハンズ名古屋店 ジェイアール名古屋タカシマヤ', d: '室內連通不用出門吹風；補 MARNA 水垢布、收納，館內有免稅櫃檯' },
-      { n: '3. 太閣通口備案：Bic 名站西店／ESCA 無印', walk: '穿過車站 4 分', lat: 35.1707, lng: 136.8800, map: 'ビックカメラ 名古屋駅西店', d: '僅當 Gate Tower 9F 缺貨時再穿去西側；順逛旁邊 ESCA 地下街小補貨' },
-      { n: '4. Unimall 地下街藥妝收尾（松本清／SUGI）↺ 回飯店', walk: '順路回飯店 3 分', lat: 35.1699, lng: 136.8848, map: 'マツモトキヨシ ユニモール店 名古屋', d: '買最重的乳液、IHADA、喉嚨噴霧、暖足貼，買完沿地下道直走回飯店放貨' }
+      { n: '起點｜櫻通口飯店側', walk: '出發', lat: 35.1693, lng: 136.8861, map: 'ユニモール 名古屋駅 桜通口', d: '下樓走 Unimall 地下道往名站' },
+      { n: '1. JR Gate Tower', walk: '5 分', lat: 35.1722, lng: 136.8826, map: 'JRゲートタワー 名古屋', d: '11F UNIQLO/GU・9F Bic 找吸鼻器' },
+      { n: '2. 高島屋 HANDS', walk: '室內連通', lat: 35.1710, lng: 136.8824, map: 'ハンズ名古屋店 ジェイアール名古屋タカシマヤ', d: 'MARNA 水垢布・旅行收納・館內退稅' },
+      { n: '3. Bic 西店／ESCA（備案）', walk: '4 分', lat: 35.1707, lng: 136.8800, map: 'ビックカメラ 名古屋駅西店', d: '9F 缺貨才過來補吸鼻器配件' },
+      { n: '4. Unimall 藥妝收尾', walk: '回飯店 3 分', lat: 35.1699, lng: 136.8848, map: 'マツモトキヨシ ユニモール店 名古屋', d: '松本清／SUGI 買完直走回飯店' }
     ] },
-  { id: 'd2', tag: '階段 2｜D2 白天', title: '麵包超人博物館＋三井 Outlet Park 長島', sub: '名站搭直達巴士出發，寶寶放電後推車逛 Outlet',
+  { id: 'd2', tag: '階段 2｜D2 白天', title: '麵包超人＋長島 Outlet', sub: '名站搭直達巴士，放電後推車逛 Outlet',
     travelMode: 'walking',
     stops: [
-      { n: '麵包超人兒童博物館', walk: '名鐵巴士 50 分', lat: 35.0315, lng: 136.7302, map: '名古屋アンパンマンこどもミュージアム＆パーク', d: '寶寶放電＋限定周邊' },
-      { n: '三井 Outlet Park 長島', walk: '步行 3 分', lat: 35.0277, lng: 136.7294, map: '三井アウトレットパーク ジャズドリーム長島', d: 'ASICS／月星學步鞋、日系童裝、mont-bell、BEAMS、gelato pique；有哺乳室與嬰兒車租借' }
+      { n: '1. 麵包超人博物館', walk: '巴士 50 分', lat: 35.0315, lng: 136.7302, map: '名古屋アンパンマンこどもミュージアム＆パーク', d: '寶寶放電＋限定周邊' },
+      { n: '2. 三井 Outlet 長島', walk: '3 分', lat: 35.0277, lng: 136.7294, map: '三井アウトレットパーク ジャズドリーム長島', d: '學步鞋・童裝・女裝・mont-bell' }
     ] },
-  { id: 'd4', tag: '階段 3｜D4 下午～晚上', title: '榮商圈：由西向東一條龍（終點搭地鐵回櫻通口）', sub: '先從最西端 MUJI 開逛，沿同一複合棟一路往東到中日大樓搭東山線回名站，零回頭路',
+  { id: 'd4', tag: '階段 3｜D4 下午', title: '榮商圈（由西向東一條龍）', sub: '最西端 MUJI 開逛，終點中日大樓搭東山線回名站',
     travelMode: 'walking',
     alertIcon: 'alert',
-    alert: '備案：D1 沒買到吸鼻器配件或想逛母嬰餐具時，早上搭地下鐵名港線到「港區役所站」逛 LaLaport 名古屋港 AQULS（阿卡將本舖），中午後再北上到榮。',
+    alert: '備案：若吸鼻器未買齊，上午先去港區役所站 LaLaport 阿卡將。',
     stops: [
-      { n: '1. Maruei Galleria｜無印良品旗艦店', walk: '榮站 8 號口西行 3 分', lat: 35.1684, lng: 136.9052, map: 'マルエイガレリア 無印良品', d: '從最西端開逛東海最大 MUJI（限定零食、調理包），買完往東移動不走回頭路' },
-      { n: '2. SKYLE 5F–7F｜UNIQLO・GU・大創', walk: '往東過馬路 1 分', lat: 35.1684, lng: 136.9061, map: 'スカイル 名古屋栄', d: '5F UNIQLO＋6F GU＋7F 大創＆Standard Products（先買壓縮袋裝戰利品）' },
-      { n: '3. SAKAE NOVA（榮 LOFT）＆ MELSA 4F（3COINS）', walk: '同區室內連通', lat: 35.1686, lng: 136.9065, map: 'メルサ栄本店 3COINS', d: '與 SKYLE 相連成一區；一次買齊 MARNA 水垢布、美妝工具、3COINS 收納與壓縮機' },
-      { n: '4. 中日大樓 2F｜mont-bell', walk: '往東步行 3 分', lat: 35.1684, lng: 136.9096, map: '中日ビル モンベル 名古屋栄', d: 'D2 沒去 Outlet 的話必逛這站；就在地鐵榮站上方' },
-      { n: '5. 中日大樓 B1F 松本清（或 SUGI 藥局）→ 地鐵返程', walk: '下樓直達榮站 13 號口', lat: 35.1685, lng: 136.9094, map: 'マツモトキヨシ 中日ビル店 名古屋', d: '終點站買齊最重的藥妝，下樓直接搭東山線回名站，再走 Unimall 地下道回飯店最省力' }
+      { n: '1. Maruei Galleria', walk: '榮站西 3 分', lat: 35.1684, lng: 136.9052, map: 'マルエイガレリア 無印良品', d: '東海最大無印良品旗艦店' },
+      { n: '2. SKYLE 5F–7F', walk: '往東 1 分', lat: 35.1684, lng: 136.9061, map: 'スカイル 名古屋栄', d: 'UNIQLO・GU・7F 大創先買壓縮袋' },
+      { n: '3. 榮 LOFT ＆ MELSA 4F', walk: '室內連通', lat: 35.1686, lng: 136.9065, map: 'メルサ栄本店 3COINS', d: 'MARNA・美妝・3COINS 壓縮機' },
+      { n: '4. 中日大樓 2F', walk: '往東 3 分', lat: 35.1684, lng: 136.9096, map: '中日ビル モンベル 名古屋栄', d: 'mont-bell 機能服・折疊傘' },
+      { n: '5. 中日大樓 B1F 藥妝', walk: '直達 13 號口', lat: 35.1685, lng: 136.9094, map: 'マツモトキヨシ 中日ビル店 名古屋', d: '松本清買完下樓搭東山線回名站' }
     ] },
-  { id: 'd5', tag: '階段 4｜D5 回程', title: '名古屋站＆中部國際機場：伴手禮收尾', sub: '退房寄放行李後於名站或機場一次買齊限定伴手禮',
+  { id: 'd5', tag: '階段 4｜D5 回程', title: '名站＆機場（伴手禮收尾）', sub: '回程前一次買齊，不佔前幾天行李空間',
     travelMode: 'transit',
     stops: [
-      { n: 'JR 名古屋站｜Grand Kiosk／Gift Kiosk', walk: '飯店步行 5 分進站', lat: 35.1709, lng: 136.8815, map: 'グランドキヨスク名古屋', d: '青柳總本家小倉夾心餅、Sugar Butter Tree 西尾抹茶限定款一站買齊' },
-      { n: '中部國際機場 4F｜蝦仙貝之里／銘品館', walk: 'μ-SKY 28 分', lat: 34.8584, lng: 136.8054, map: '中部国際空港 第1ターミナル えびせんべいの里', d: '必買綜合蝦餅與最後土產補貨，可直接裝箱或手提上機' }
+      { n: '1. JR 名古屋站 Kiosk', walk: '步行 5 分', lat: 35.1709, lng: 136.8815, map: 'グランドキヨスク名古屋', d: '青柳總本家・Sugar Butter 抹茶' },
+      { n: '2. 中部國際機場 4F', walk: 'μ-SKY 28 分', lat: 34.8584, lng: 136.8054, map: '中部国際空港 第1ターミナル えびせんべいの里', d: '蝦仙貝之里・銘品館最後補貨' }
     ] }
 ];
 
@@ -2014,7 +2043,9 @@ let activePhrase = 'where';
 let pendingSyncIds = null;
 let toastTimer = null;
 let calcBasket = [];
+const openDays = new Set(['d1']); // 預設只展開階段 1，減少捲動與閱讀負擔
 const openGroups = new Set();
+const openItems = new Set();
 const openMaps = new Set();
 const mapInstances = new Map();
 let leafletPromise = null;
@@ -2146,30 +2177,35 @@ function showToast(msg, undoFn = null) {
 
 function itemHTML(item) {
   const done = !!checked[item.id];
+  const expanded = openItems.has(item.id);
   const prioClass = item.hot ? ' priority-hot' : item.cold ? ' priority-cold' : '';
-  // 只標記需要避雷的「消耗品（封袋）」，未標記代表可拆封的一般品，減少手機卡片標籤擁擠感
   const taxBadge = item.tax === 'consumable'
-    ? `<span class="badge b-seal" title="與一般品合併退稅會全部封袋">${ico('package')}消耗品（封袋）</span>`
+    ? `<span class="badge b-seal" title="與一般品合併退稅會全部封袋">${ico('package')}封袋</span>`
     : '';
   return `<article class="item${prioClass}${done ? ' done' : ''}">
-    <label class="item-label">
-      <input type="checkbox" class="item-check" data-id="${item.id}" ${done ? 'checked' : ''}>
-      <div class="item-body">
-        <div class="item-meta">
-          <span class="badge b-${item.m}">${MEMBERS[item.m].label}</span>
-          ${item.hot ? `<span class="badge b-hot">${ico('flame')}優先必搶</span>` : ''}
-          ${item.cold ? `<span class="badge b-cold">${ico('snow')}防寒急用</span>` : ''}
-          ${taxBadge}
-          ${item.price ? `<span class="price">${esc(item.price)}</span>` : ''}
+    <div class="item-row">
+      <label class="item-label">
+        <input type="checkbox" class="item-check" data-id="${item.id}" ${done ? 'checked' : ''}>
+        <div class="item-body">
+          <div class="name">${esc(item.name)}</div>
+          <div class="item-meta">
+            <span class="badge b-${item.m}">${MEMBERS[item.m].label}</span>
+            ${item.hot ? `<span class="badge b-hot">${ico('flame')}必搶</span>` : ''}
+            ${item.cold ? `<span class="badge b-cold">${ico('snow')}防寒</span>` : ''}
+            ${taxBadge}
+            ${item.price ? `<span class="price">${esc(item.price)}</span>` : ''}
+          </div>
         </div>
-        <div class="name">${esc(item.name)}</div>
-        <span class="jp-pill" lang="ja"><span class="jp-tag">JP</span><span>${esc(item.jp)}</span></span>
-        <div class="note">${esc(item.note)}</div>
+      </label>
+      <div class="item-quick-actions">
+        <button type="button" class="item-ico-btn" data-toggle-item="${item.id}" aria-expanded="${expanded}" aria-label="展開商品詳情">${ico('chevron', 'ico-md')}</button>
+        <button type="button" class="item-ico-btn ask-ico" data-ask="${item.id}" aria-label="開啟店員溝通大字卡">${ico('msg', 'ico-md')}</button>
       </div>
-    </label>
-    <div class="item-footer">
+    </div>
+    <div class="item-extra" ${expanded ? '' : 'hidden'}>
+      <span class="jp-pill" lang="ja"><span class="jp-tag">JP</span><span>${esc(item.jp)}</span></span>
+      <div class="note">${esc(item.note)}</div>
       <span class="where">${ico('pin')}${esc(item.where)}</span>
-      <button type="button" class="ask-btn" data-ask="${item.id}">${ico('msg')}問店員／實品照</button>
     </div>
   </article>`;
 }
@@ -2228,47 +2264,53 @@ function renderRoute() {
       return storeGroupHTML(`route:${d.id}:${sid}`, sid, visibleItems, scopeItems, searching);
     }).filter(Boolean).join('');
 
-    return `<article class="day" data-day="${d.id}">
-      <div class="day-head">
-        <span class="day-tag">${d.tag}</span>
-        <span class="day-count${allDone ? ' all-done' : ''}">${doneDay}/${allDayItems.length}</span>
-      </div>
-      <h2>${d.title}</h2>
-      <p class="sub">${d.sub}</p>
-      ${d.alert ? `<div class="alert">${ico(d.alertIcon || 'alert', 'ico-md')}<span>${d.alert}</span></div>` : ''}
-      <div class="stops-box">
-        <div class="stops-head">
-          <div class="stops-title">${ico('route')}櫃位與逛街順序</div>
-          <div class="stops-actions">
-            <button type="button" class="route-map-btn" data-toggle-map="${d.id}" aria-expanded="${openMaps.has(d.id)}">${ico('map')}${openMaps.has(d.id) ? '收合地圖' : '展開路線圖'}</button>
-            <a class="route-map-btn" href="${routeDirUrl(d)}" target="_blank" rel="noopener noreferrer">${ico('nav')}整條路線</a>
-          </div>
+    const dayOpen = (searching && Boolean(groupsHTML)) || openDays.has(d.id);
+    return `<details class="day" data-day="${d.id}" ${dayOpen ? 'open' : ''}>
+      <summary class="day-summary">
+        <span class="day-chevron" aria-hidden="true">${ico('chevron', 'ico-md')}</span>
+        <div class="day-summary-main">
+          <div class="day-head"><span class="day-tag">${d.tag}</span></div>
+          <span class="day-title">${d.title}</span>
         </div>
-        <div class="map-panel" id="mapPanel-${d.id}" ${openMaps.has(d.id) ? '' : 'hidden'}></div>
-        <ol class="stops">${d.stops.map((s, idx) => `<li class="focusable-stop" data-focus-day="${d.id}" data-focus-idx="${idx}">
-          <div class="stop-top">
-            <b>${esc(s.n)}</b>
-            <span class="stop-badges">
-              ${s.walk ? `<span class="walk-chip">${ico('clock')}${esc(s.walk)}</span>` : ''}
-              ${s.map ? `<a class="map-link" href="${mapUrl(s.map)}" target="_blank" rel="noopener noreferrer">${ico('nav')}導航</a>` : ''}
-            </span>
+        <span class="day-count${allDone ? ' all-done' : ''}">${doneDay}/${allDayItems.length}</span>
+      </summary>
+      <div class="day-body">
+        <p class="sub">${d.sub}</p>
+        ${d.alert ? `<div class="alert">${ico(d.alertIcon || 'alert', 'ico-md')}<span>${d.alert}</span></div>` : ''}
+        <div class="stops-box">
+          <div class="stops-head">
+            <div class="stops-title">${ico('route')}逛街動線</div>
+            <div class="stops-actions">
+              <button type="button" class="route-map-btn" data-toggle-map="${d.id}" aria-expanded="${openMaps.has(d.id)}">${ico('map')}${openMaps.has(d.id) ? '收合地圖' : '路線圖'}</button>
+              <a class="route-map-btn" href="${routeDirUrl(d)}" target="_blank" rel="noopener noreferrer">${ico('nav')}整條路線</a>
+            </div>
           </div>
-          <span class="stop-desc">${esc(s.d)}</span>
-        </li>`).join('')}</ol>
+          <div class="map-panel" id="mapPanel-${d.id}" ${openMaps.has(d.id) ? '' : 'hidden'}></div>
+          <ol class="stops">${d.stops.map((s, idx) => `<li class="focusable-stop" data-focus-day="${d.id}" data-focus-idx="${idx}">
+            <div class="stop-top">
+              <b>${esc(s.n)}</b>
+              <span class="stop-badges">
+                ${s.walk ? `<span class="walk-chip">${ico('clock')}${esc(s.walk)}</span>` : ''}
+                ${s.map ? `<a class="map-link" href="${mapUrl(s.map)}" target="_blank" rel="noopener noreferrer">${ico('nav')}導航</a>` : ''}
+              </span>
+            </div>
+            <span class="stop-desc">${esc(s.d)}</span>
+          </li>`).join('')}</ol>
+        </div>
+        ${groupsHTML ? `<div class="section-bar">
+          <span class="section-bar-label">${ico('store')}本區必買（點店家展開）</span>
+          <button type="button" class="expand-all-btn" data-expand-day="${d.id}" aria-expanded="false">全部展開</button>
+        </div>
+        <div class="store-groups">${groupsHTML}</div>` : '<div class="empty">沒有符合條件的商品</div>'}
       </div>
-      ${groupsHTML ? `<div class="section-bar">
-        <span class="section-bar-label">${ico('store')}本區必買（點店家展開清單）</span>
-        <button type="button" class="expand-all-btn" data-expand-day="${d.id}" aria-expanded="false">全部展開</button>
-      </div>
-      <div class="store-groups">${groupsHTML}</div>` : '<div class="empty">沒有符合條件的商品</div>'}
-    </article>`;
+    </details>`;
   }).join('');
 
-  for (const dayEl of $('routeView').querySelectorAll('article.day')) {
+  for (const dayEl of $('routeView').querySelectorAll('details.day')) {
     syncExpandButton(dayEl, dayEl.querySelector('[data-expand-day]'));
   }
   for (const dayId of openMaps) {
-    mountDayMap(dayId);
+    if (openDays.has(dayId)) mountDayMap(dayId);
   }
 }
 
@@ -2556,9 +2598,14 @@ $('unboughtBtn').addEventListener('click', () => {
 
 document.querySelector('main').addEventListener('toggle', (e) => {
   const d = e.target;
-  if (!(d instanceof HTMLDetailsElement) || !d.matches('details.store-group')) return;
+  if (!(d instanceof HTMLDetailsElement)) return;
+  if (d.matches('details.day')) {
+    if (d.open) openDays.add(d.dataset.day); else openDays.delete(d.dataset.day);
+    return;
+  }
+  if (!d.matches('details.store-group')) return;
   if (d.open) openGroups.add(d.dataset.group); else openGroups.delete(d.dataset.group);
-  const dayEl = d.closest('article.day');
+  const dayEl = d.closest('details.day');
   if (dayEl) syncExpandButton(dayEl, dayEl.querySelector('[data-expand-day]'));
   else if (d.closest('#storeList')) syncExpandButton($('storeList'), $('storeExpandAll'));
 }, { capture: true });
@@ -2652,13 +2699,25 @@ document.querySelector('main').addEventListener('click', (e) => {
   }
   const expandDayBtn = e.target.closest('[data-expand-day]');
   if (expandDayBtn) {
-    const dayEl = expandDayBtn.closest('article.day');
+    const dayEl = expandDayBtn.closest('details.day');
     const expand = expandDayBtn.getAttribute('aria-expanded') !== 'true';
     for (const d of dayEl.querySelectorAll('details.store-group')) {
       d.open = expand;
       if (expand) openGroups.add(d.dataset.group); else openGroups.delete(d.dataset.group);
     }
     syncExpandButton(dayEl, expandDayBtn);
+    return;
+  }
+  const toggleItemBtn = e.target.closest('[data-toggle-item]');
+  if (toggleItemBtn) {
+    const id = toggleItemBtn.dataset.toggleItem;
+    const extra = toggleItemBtn.closest('.item')?.querySelector('.item-extra');
+    if (extra) {
+      const opening = extra.hidden;
+      extra.hidden = !opening;
+      toggleItemBtn.setAttribute('aria-expanded', opening);
+      if (opening) openItems.add(id); else openItems.delete(id);
+    }
     return;
   }
   const askBatch = e.target.closest('[data-ask-batch]');
